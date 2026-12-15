@@ -212,6 +212,45 @@ html.intro-on body{overflow:hidden}
 #heroTitle .ch{display:inline-block;will-change:transform}
 .hero h1{white-space:nowrap}
 
+/* product page */
+#pdp{padding:0!important;margin:0;position:fixed;inset:68px 0 0;z-index:48;background:#000;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#pdp.on{opacity:1;transform:none}
+html.pdp-on body{overflow:hidden}
+html.pdp-on .dm-bar{display:none!important}
+.pdp-top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.pdp-top a{display:inline-flex;gap:10px;align-items:center}
+.pdp-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:28px 0 56px;align-items:start}
+.pdp-view{position:sticky;top:20px}
+.pdp-view .spin{border:1px solid var(--line)}
+.pdp-thumbs{display:flex;gap:10px;margin-top:10px}
+.pdp-thumbs button{width:76px;aspect-ratio:1;background:#fff;border:1px solid var(--line);padding:0}
+.pdp-thumbs button img{width:100%;height:100%;object-fit:contain}
+.pdp-thumbs button.on{outline:2px solid #fff;outline-offset:2px}
+.pdp-info h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,5.4vw,88px);line-height:.9;margin:10px 0 12px}
+.pdp-price{font-family:var(--display);font-size:44px;line-height:1;margin:18px 0 26px}
+.pdp-lbl{display:flex;justify-content:space-between;margin-bottom:10px}
+.pdp-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pdp-sizes button{height:52px;border:1px solid #444;font-family:var(--mono);font-size:14px}
+.pdp-sizes button.on{background:#fff;color:#000;border-color:#fff}
+.pdp-add{width:100%;height:60px;background:#fff;color:#000;font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #fff;transition:.2s}
+.pdp-add:hover,.pdp-add.ok{background:#000;color:#fff}
+.pdp-colors{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 26px}
+.pdp-colors a{width:72px;text-align:center;font-size:12px;color:var(--mute)}
+.pdp-colors a img{width:72px;aspect-ratio:1;background:#fff;object-fit:contain;border:1px solid var(--line);margin-bottom:6px}
+.pdp-colors a.on{color:#fff}.pdp-colors a.on img{outline:2px solid #fff;outline-offset:2px}
+.pdp-facts{list-style:none;border-top:1px solid var(--line);margin-top:26px}
+.pdp-facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pdp-facts li span:first-child{color:var(--mute)}
+.pdp-more{padding:8px 0 120px;border-top:1px solid var(--line)}
+.pdp-more h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(32px,4vw,56px);margin:28px 0 18px}
+.pdp-more .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pdp-more a img{width:100%;aspect-ratio:1;background:#fff;object-fit:contain;transition:transform .4s}
+.pdp-more a:hover img{transform:scale(1.03)}
+.pdp-more a b{display:block;font-size:14px;font-weight:600;margin-top:10px}.pdp-more a small{color:var(--mute);font-size:13px}
+.card h4 a:hover{text-decoration:underline;text-underline-offset:4px}
+.s360[data-href]{cursor:pointer}
+@media(max-width:860px){.pdp-main{grid-template-columns:1fr;padding-top:16px}.pdp-view{position:static}.pdp-more .row{grid-template-columns:repeat(2,minmax(0,1fr))}#pdp .pdp-add{position:sticky;bottom:12px;z-index:3}}
+
 .reveal{opacity:0;transform:translateY(30px)}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.reveal{opacity:1;transform:none}}
 </style>
@@ -355,6 +394,7 @@ html.intro-on body{overflow:hidden}
 
 <div class="dm-bar" id="dmBar"><a href="#" id="bagBar"><span data-i="bag.view">View bag</span> · <b id="bagBarN">0</b> · <b id="bagBarT">$0</b></a></div>
 
+<section id="pdp" aria-label="Product" hidden></section>
 <aside class="bag" id="bag" aria-label="Your bag" hidden>
   <div class="bag-in">
     <div class="bag-h"><h3 data-i="bag.h">Your bag</h3><button class="x" id="bagClose" aria-label="Close">×</button></div>
@@ -399,8 +439,8 @@ const BR=[
 ];
 /* Full 360: add spin:{dir:'spin/<name>',n:36} to a product, with frames spin/<name>/01.jpg ... 36.jpg (turning left to right). */
 const PRICE=40,SIZES=['S','M','L','XL'];
-const T={en:{add:'Add to bag',added:'Added',sizeL:'Size',empty:'Your bag is empty.',remove:'Remove',spin:'Drag to spin',tilt:'Drag to tilt',front:'Front',back:'Back',dm:'DM for price',pieces:n=>n+(n===1?' piece':' pieces'),size:'Ask for sizes'},
-         es:{add:'Agregar',added:'Agregado',sizeL:'Talla',empty:'Tu bolsa está vacía.',remove:'Quitar',spin:'Arrastra para girar',tilt:'Arrastra para inclinar',front:'Frente',back:'Atrás',dm:'Precio por DM',pieces:n=>n+(n===1?' pieza':' piezas'),size:'Pregunta por tallas'}};
+const T={en:{add:'Add to bag',added:'Added',sizeL:'Size',empty:'Your bag is empty.',remove:'Remove',spin:'Drag to spin',tilt:'Drag to tilt',front:'Front',back:'Back',dm:'DM for price',pieces:n=>n+(n===1?' piece':' pieces'),size:'Ask for sizes',backShop:'Back to shop',colors:'Colors',more:'More from',pick:'Pick your size',facts:[['Price','Every piece $40'],['Condition','Ayden to confirm'],['Pickup / shipping','DFW pickup or shipping (Ayden to confirm)'],['Returns','Ayden to confirm']]},
+         es:{add:'Agregar',added:'Agregado',sizeL:'Talla',empty:'Tu bolsa está vacía.',remove:'Quitar',spin:'Arrastra para girar',tilt:'Arrastra para inclinar',front:'Frente',back:'Atrás',dm:'Precio por DM',pieces:n=>n+(n===1?' pieza':' piezas'),size:'Pregunta por tallas',backShop:'Volver a la tienda',colors:'Colores',more:'Más de',pick:'Elige tu talla',facts:[['Precio','Cada pieza a $40'],['Condición','Ayden confirma'],['Entrega / envío','Recogida en DFW o envío (Ayden confirma)'],['Devoluciones','Ayden confirma']]}};
 let LANG="en";
 function renderGrid(){
   const t=T[LANG];
@@ -411,7 +451,7 @@ function renderGrid(){
       <div class="grid">${b.items.map(p=>`
         <div class="card">
           ${p.spin?`
-          <div class="spin s360" data-n="${p.spin.n}" data-dir="${p.spin.dir}" role="img" aria-label="${p.n}, ${p.c[LANG]}, 360 view">
+          <div class="spin s360" data-href="#p/${p.img[0]}" data-n="${p.spin.n}" data-dir="${p.spin.dir}" role="img" aria-label="${p.n}, ${p.c[LANG]}, 360 view">
             <img class="frame" src="${p.spin.dir}/01.jpg" alt="" draggable="false">
             <span class="side mono">360°</span>
             <span class="hint mono">⟲ ${t.spin}</span>
@@ -425,7 +465,7 @@ function renderGrid(){
             ${p.img[1]?`<span class="side mono">${t.front}</span>`:''}
             <span class="hint mono">⟲ ${p.img[1]?t.spin:t.tilt}</span>
           </div>`}
-          <div class="info"><div><h4>${p.n}</h4><div class="meta">${p.c[LANG]}</div></div><b class="price">$${PRICE}</b></div>
+          <div class="info"><div><h4><a href="#p/${p.img[0]}">${p.n}</a></h4><div class="meta">${p.c[LANG]}</div></div><b class="price">$${PRICE}</b></div>
           <div class="buy"><select class="sz" aria-label="${t.sizeL}">${SIZES.map(z=>`<option>${z}</option>`).join('')}</select><button class="add" data-k="${b.id}|${p.img[0]}">${t.add}</button></div>
         </div>`).join('')}</div>
     </div>`).join('');
@@ -469,9 +509,9 @@ function init360(el){
     const now=performance.now(),dt=Math.max(now-lastT,1);
     const v=-(e.clientX-lastX)*perPx()*(16/dt);vel=vel*.6+v*.4;lastX=e.clientX;lastT=now;
     target=p0-dx*perPx();kick()});
-  const end=e=>{if(!drag||(e&&e.pointerId!==id))return;drag=false;el.classList.remove('drag');if(!started)vel=0;vel=Math.max(-1.2,Math.min(1.2,vel));kick()};
+  const end=e=>{if(!drag||(e&&e.pointerId!==id))return;drag=false;el.classList.remove('drag');if(!started){vel=0;if(e&&e.type==='pointerup'&&el.dataset.href){location.hash=el.dataset.href;return}}vel=Math.max(-1.2,Math.min(1.2,vel));kick()};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
-  el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){load();target=Math.round(target)+(e.key==='ArrowRight'?1:-1);kick()}});
+  el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='Enter'&&el.dataset.href){location.hash=el.dataset.href;return}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){load();target=Math.round(target)+(e.key==='ArrowRight'?1:-1);kick()}});
   new ResizeObserver(()=>F&&size()).observe(el);
   if('IntersectionObserver' in window){
     // start loading frames before the card scrolls in, so the first drag is instant
@@ -544,7 +584,7 @@ function setLang(l){
   LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=(l==='es'?ES:EN)[el.dataset.i];if(v!=null)el.innerHTML=v});
   document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  renderGrid();renderBag();try{localStorage.setItem('ar-lang',l)}catch(e){}
+  renderGrid();renderBag();if(pdpKey)renderPDP();try{localStorage.setItem('ar-lang',l)}catch(e){}
 }
 document.getElementById('lang').onclick=()=>setLang(LANG==='en'?'es':'en');
 
@@ -554,8 +594,48 @@ document.getElementById('lang').onclick=()=>setLang(LANG==='en'?'es':'en');
   logo.addEventListener('click',e=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);
     if(n>=5){e.preventDefault();n=0;location.href='control.html'}});})();
 
+
+/* ---------- product page (#p/<photo name>) ---------- */
+const pdp=document.getElementById('pdp');let pdpKey=null,pdpSize='M',lastScroll=0;
+function renderPDP(){
+  const it=ALL.find(q=>q.img[0]===pdpKey);if(!it)return closePDP();
+  const t=T[LANG],brand=BR.find(b=>b.items.some(q=>q.img[0]===it.img[0])),sibs=brand.items.filter(q=>q.n===it.n),more=brand.items.filter(q=>q.n!==it.n).concat(ALL.filter(q=>!brand.items.some(z=>z.img[0]===q.img[0]))).slice(0,4);
+  pdp.innerHTML=`<div class="wrap">
+    <div class="pdp-top"><a href="#drops" class="mono" id="pdpBack">← ${t.backShop}</a><span class="mono mute">${brand.name}</span></div>
+    <div class="pdp-main">
+      <div class="pdp-view">
+        <div class="spin s360" data-n="${it.spin.n}" data-dir="${it.spin.dir}" role="img" aria-label="${it.n}, ${it.c[LANG]}, 360 view">
+          <img class="frame" src="${it.spin.dir}/01.jpg" alt="" draggable="false"><span class="side mono">360°</span>
+          <span class="hint mono">⟲ ${t.spin}</span><span class="track"><i></i></span></div>
+      </div>
+      <div class="pdp-info">
+        <div class="mono mute">${brand.name}</div>
+        <h1>${it.n}</h1>
+        <div class="mute">${it.c[LANG]}</div>
+        <div class="pdp-price">$${PRICE}</div>
+        ${sibs.length>1?`<div class="mono mute">${t.colors}</div><div class="pdp-colors">${sibs.map(q=>`<a href="#p/${q.img[0]}" class="${q.img[0]===it.img[0]?'on':''}"><img src="img/${q.img[0]}.jpg" alt="">${q.c[LANG]}</a>`).join('')}</div>`:''}
+        <div class="pdp-lbl mono"><span>${t.pick}</span><span class="mute">S–XL</span></div>
+        <div class="pdp-sizes">${SIZES.map(z=>`<button data-sz="${z}" class="${z===pdpSize?'on':''}">${z}</button>`).join('')}</div>
+        <button class="pdp-add" id="pdpAdd">${t.add} · $${PRICE}</button>
+        <ul class="pdp-facts">${t.facts.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="pdp-more"><h3>${t.more} ${brand.name}</h3><div class="row">${more.map(q=>`<a href="#p/${q.img[0]}"><img src="${q.spin?q.spin.dir+'/01.jpg':'img/'+q.img[0]+'.jpg'}" alt="" loading="lazy"><b>${q.n}</b><small>${q.c[LANG]} · $${PRICE}</small></a>`).join('')}</div></div>
+  </div>`;
+  init360(pdp.querySelector('.s360'));
+  pdp.querySelectorAll('.pdp-sizes button').forEach(b=>b.onclick=()=>{pdpSize=b.dataset.sz;pdp.querySelectorAll('.pdp-sizes button').forEach(x=>x.classList.toggle('on',x===b))});
+  const add=document.getElementById('pdpAdd');add.onclick=()=>{BAG.push({k:it.key,s:pdpSize});saveBag();renderBag();
+    add.textContent=t.added+' ✓';add.classList.add('ok');setTimeout(()=>{add.textContent=`${t.add} · $${PRICE}`;add.classList.remove('ok')},1400);
+    bagBtn.classList.remove('bump');void bagBtn.offsetWidth;bagBtn.classList.add('bump')};
+  document.getElementById('pdpBack').onclick=e=>{e.preventDefault();if(history.length>1&&location.hash.startsWith('#p/'))history.back();else closePDP()};
+}
+function openPDP(k){if(pdp.hidden)lastScroll=scrollY;pdpKey=k;pdp.hidden=false;document.documentElement.classList.add('pdp-on');renderPDP();pdp.scrollTop=0;requestAnimationFrame(()=>pdp.classList.add('on'))}
+function closePDP(){pdpKey=null;pdp.classList.remove('on');document.documentElement.classList.remove('pdp-on');setTimeout(()=>{if(!pdpKey){pdp.hidden=true;pdp.innerHTML=''}},350);const a=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(a)a.scrollIntoView();else scrollTo(0,lastScroll)}
+function route(){const m=location.hash.match(/^#p\/(.+)$/);if(m)openPDP(decodeURIComponent(m[1]));else if(!pdp.hidden)closePDP()}
+addEventListener('hashchange',route);
 renderGrid();renderBag();
 try{const s=localStorage.getItem('ar-lang');if(s==='es')setLang('es')}catch(e){}
+route();
 </script>
 <script>
 // split hero letters and size the title to fill the screen width on any phone
