@@ -301,7 +301,7 @@ document.addEventListener('keydown',e=>{if(lock.style.display==='none')return;if
 document.getElementById('lockBtn').onclick=()=>{lock.style.display='grid'};
 
 /* ---------------- data ---------------- */
-const KEY='ar-control-v1';
+const KEY='ar-control-v2';
 const BRANDS=['Sp5der','Essentials','Hellstar','Alo','AirPods'];
 const pad2=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
@@ -333,9 +333,9 @@ function seed(){
   const sales=[];
   for(let d=95;d>=0;d--){
     const day=addDays(TODAY,-d);const wk=day.getDay();
-    let n=rnd()<.45?0:1+(rnd()<.35?1:0)+(rnd()<.12?1:0);
-    if(wk===0||wk===6)n+=rnd()<.5?1:0;
-    if(d===0)n=Math.min(n,1);
+    let n=3+Math.floor(rnd()*4)+(rnd()<.3?2:0)+Math.floor((95-d)/30); // busy and growing month over month
+    if(wk===0||wk===6)n+=2+Math.floor(rnd()*3);
+    if(d===0)n=Math.min(n,4);
     for(let i=0;i<n;i++){
       const c=pick(bag);const price=Math.round((c.lo+rnd()*(c.hi-c.lo))/5)*5;
       sales.push({id:uid(),date:iso(day),item:c.n,brand:c.b,size:c.b==='AirPods'?'—':pick(sizes),price,cost:Math.round(price*c.m*(0.92+rnd()*.12)),buyer:rnd()<.55?pick(buyers.slice(0,5)):pick(buyers),pay:pick(['Cash','Cash','Zelle','Cash App','Apple Pay','Zelle'])});
@@ -353,7 +353,7 @@ function seed(){
     {id:uid(),buyer:'@liv.mae',item:stock[6].item+' · '+stock[6].size,spot:'Stonebriar lot',date:iso(addDays(TODAY,2)),time:'18:00'},
     {id:uid(),buyer:'@ethan_p',item:stock[8].item,spot:'Legacy West',date:iso(addDays(TODAY,4)),time:'13:00'}
   ];
-  return {sales,stock,meet,goal:4000};
+  return {sales,stock,meet,goal:22000};
 }
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||!D.sales)D=seed();
