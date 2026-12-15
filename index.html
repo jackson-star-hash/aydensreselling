@@ -80,29 +80,35 @@ section{padding:clamp(80px,11vw,160px) 0;border-bottom:1px solid var(--line)}
 .kicker{display:block;margin-bottom:14px;color:var(--mute)}
 
 /* drops */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.chip{border:1px solid #fff;border-radius:99px;padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
-.chip.on,.chip:hover{background:#fff;color:#000}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{background:#000;display:flex;flex-direction:column;position:relative;transition:background .3s}
-.card .pic{aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1c1c1c,#050505 70%)}
-.card .pic svg{width:58%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover .pic svg{transform:scale(1.06) rotate(-2deg)}
-.card .tag{position:absolute;top:14px;left:14px;background:#fff;color:#000;padding:5px 9px}
-.card .tag.sold{background:#000;color:#fff;border:1px solid #fff}
-.card .swap{position:absolute;bottom:12px;left:14px;right:14px;color:var(--mute);font-size:10px}
-.card .info{padding:18px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line)}
-.card h3{font-size:16px;font-weight:600;line-height:1.25}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid #fff;border-radius:99px;padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.2s;white-space:nowrap}
+.chip:hover,.chip.on{background:#fff;color:#000}
+.chip sup{font-size:9px;margin-left:4px;opacity:.6}
+.bsec{padding-top:46px;scroll-margin-top:80px}
+.bsec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid #fff;padding-bottom:12px;margin-bottom:18px}
+.bsec-h h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,5.5vw,84px);line-height:.9}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:#000}
+.spin{aspect-ratio:1/1;background:#fff;perspective:1400px;position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.spin.drag{cursor:grabbing}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.flip.ease{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.face img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.face.back{transform:rotateY(180deg)}
+.hint{position:absolute;left:10px;bottom:10px;z-index:2;background:#000;color:#fff;padding:5px 8px;display:flex;gap:6px;align-items:center;pointer-events:none;transition:opacity .3s}
+.side{position:absolute;right:10px;top:10px;z-index:2;background:#000;color:#fff;padding:4px 7px;pointer-events:none}
+.card .info{padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h4{font-size:16px;font-weight:600;line-height:1.25}
 .card .meta{color:var(--mute);font-size:13px;margin-top:4px}
-.card .price{font-family:var(--mono);font-size:13px;white-space:nowrap;text-align:right}
-.card.is-sold .pic svg{opacity:.35}
-.card.hide{display:none}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.card .info{flex-direction:column;padding:14px}.card .price{text-align:left}}
-.drops-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap;color:var(--soft)}
+.card .dm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff;padding:8px 10px;white-space:nowrap;transition:.2s}
+.card .dm:hover{background:#fff;color:#000}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .info{flex-direction:column;padding:12px}.jump{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}
+.drops-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap;color:var(--soft)}
 
 /* brands */
-.brands{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
 .brand{padding:34px 22px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
 .brand:hover{background:#fff;color:#000}
 .brand:hover .mute{color:#444}
@@ -211,7 +217,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="wrap">
       <h1 id="heroTitle"><span class="line">Aydens</span><br><span class="line o">Reselling</span></h1>
       <div class="hero-foot">
-        <p data-i="hero.p">Sp5der, Essentials, Hellstar, Alo and AirPods. Real pieces, fair prices, picked up the same week right here in DFW.</p>
+        <p data-i="hero.p">Sp5der, Supreme, Essentials, Hellstar, Alo and AirPods. Real pieces, fair prices, picked up the same week right here in DFW.</p>
         <div class="stat-row">
           <div class="stat"><b class="ph">000+</b><small data-i="hero.s1">pieces sold</small></div>
           <div class="stat"><b class="ph">0.0★</b><small data-i="hero.s2">from buyers</small></div>
@@ -226,8 +232,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   <div class="marquee" aria-hidden="true">
     <div class="track">
-      <span>Sp5der<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i>Sp5der<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i></span>
-      <span>Sp5der<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i>Sp5der<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i></span>
+      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i></span>
+      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i></span>
     </div>
   </div>
 
@@ -236,15 +242,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head reveal">
         <div><span class="kicker mono" data-i="drops.k">This week's drop</span><h2 data-i="drops.h">In stock<br>now</h2></div>
-        <p data-i="drops.p">Once it's gone, it's gone. Tap a piece to DM about it, and I'll hold it for you for 24 hours.</p>
+        <p data-i="drops.p">Sorted by brand. Drag any piece to spin it around, then DM me and I'll hold it for you for 24 hours.</p>
       </div>
-      <div class="filters" role="tablist">
-        <button class="chip on" data-f="all" data-i="f.all">All</button>
-        <button class="chip" data-f="hoodie" data-i="f.hoodie">Hoodies</button>
-        <button class="chip" data-f="alo" data-i="f.alo">Alo</button>
-        <button class="chip" data-f="tech" data-i="f.tech">Tech</button>
-      </div>
-      <div class="grid" id="grid"></div>
+      <nav class="jump" id="jump" aria-label="Brands"></nav>
+      <div id="shop"></div>
       <div class="drops-foot reveal">
         <span data-i="drops.note">Don't see your size? DM me. I can source most pieces in about a week.</span>
         <a class="btn" href="#contact"><span data-i="drops.req">Request a piece</span> <span class="arr">→</span></a>
@@ -260,10 +261,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="brands">
       <div class="brand reveal"><span class="mono">01</span><div><b>Sp5der</b><p class="mute" data-i="br.1">Web hoodies and sweats in every color I can find.</p></div></div>
-      <div class="brand reveal"><span class="mono">02</span><div><b>Essentials</b><p class="mute" data-i="br.2">Fear of God basics. Hoodies, sweats, tees.</p></div></div>
-      <div class="brand reveal"><span class="mono">03</span><div><b>Hellstar</b><p class="mute" data-i="br.3">Graphic hoodies and tees, washed and loud.</p></div></div>
-      <div class="brand reveal"><span class="mono">04</span><div><b>Alo</b><p class="mute" data-i="br.4">Sets, jackets and leggings. New and like-new.</p></div></div>
-      <div class="brand reveal"><span class="mono">05</span><div><b>AirPods</b><p class="mute" data-i="br.5">Pro and standard. Sealed, serial checked.</p></div></div>
+      <div class="brand reveal"><span class="mono">02</span><div><b>Supreme</b><p class="mute" data-i="br.6">Box logo and vertical logo hoodies, the classics.</p></div></div>
+      <div class="brand reveal"><span class="mono">03</span><div><b>Essentials</b><p class="mute" data-i="br.2">Fear of God basics. Hoodies, sweats, tees.</p></div></div>
+      <div class="brand reveal"><span class="mono">04</span><div><b>Hellstar</b><p class="mute" data-i="br.3">Graphic hoodies and tees, washed and loud.</p></div></div>
+      <div class="brand reveal"><span class="mono">05</span><div><b>Alo</b><p class="mute" data-i="br.4">Sets, jackets and leggings. New and like-new.</p></div></div>
+      <div class="brand reveal"><span class="mono">06</span><div><b>AirPods</b><p class="mute" data-i="br.5">Pro and standard. Sealed, serial checked.</p></div></div>
     </div>
   </section>
 
@@ -384,50 +386,71 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <script>
 /* ---------- products (stand-ins: Ayden swaps in real items, photos and prices) ---------- */
-const ICON = {
-  hoodie:`<svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M70 40c8-14 52-14 60 0l38 18 22 70-26 8-12-40v86H48V96l-12 40-26-8 22-70z"/><path d="M76 40c0 26 48 26 48 0"/><path d="M86 58v22M114 58v22"/><path d="M70 150h60v20H70z"/><circle cx="100" cy="110" r="16" stroke-dasharray="3 4"/></svg>`,
-  set:`<svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M72 24h56l26 14 10 40-18 4-8-22v24H62V60l-8 22-18-4 10-40z"/><path d="M100 24v60"/><path d="M68 98h64l6 92h-28l-10-62-10 62H62z"/></svg>`,
-  tech:`<svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="46" y="76" width="108" height="90" rx="30"/><path d="M46 104h108"/><circle cx="100" cy="132" r="4"/><path d="M68 66c0-26 16-34 22-22 4 8-6 14-6 30v22M132 66c0-26-16-34-22-22-4 8 6 14 6 30v22"/></svg>`,
-  tee:`<svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M76 36c8 12 40 12 48 0l46 18-14 34-22-8v94H66V80l-22 8-14-34z"/><path d="M74 104l26-16 26 16-26 30z" stroke-dasharray="3 4"/></svg>`,
-  pants:`<svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M62 24h76l10 150h-36l-12-96-12 96H52z"/><path d="M62 40h76M92 24v18M108 24v18"/></svg>`
-};
-const P = [
-  {n:"Sp5der Web Hoodie", c:"Pink", s:"M", cat:"hoodie", i:"hoodie", tag:"new"},
-  {n:"Essentials Hoodie", c:"Oatmeal", s:"L", cat:"hoodie", i:"hoodie", tag:"new"},
-  {n:"Hellstar Graphic Hoodie", c:"Washed black", s:"M", cat:"hoodie", i:"hoodie"},
-  {n:"AirPods Pro (2nd gen)", c:"Sealed", s:"—", cat:"tech", i:"tech", tag:"hot"},
-  {n:"Alo Accolade Hoodie", c:"Ivory", s:"S", cat:"alo", i:"hoodie"},
-  {n:"Alo Airlift Set", c:"Black", s:"XS", cat:"alo", i:"set", tag:"sold"},
-  {n:"Essentials Sweatpants", c:"Dark oatmeal", s:"M", cat:"hoodie", i:"pants"},
-  {n:"Hellstar Tee", c:"Black", s:"L", cat:"hoodie", i:"tee"}
+const BR=[
+  {id:'sp5der',name:'Sp5der',items:[
+    {n:'Sp5der Sweatpants',c:{en:'Heather grey / pink',es:'Gris jaspeado / rosa'},img:['sp5der-pants-grey-front']}]},
+  {id:'supreme',name:'Supreme',items:[
+    {n:'Supreme Vertical Logo Hoodie',c:{en:'Black',es:'Negro'},img:['supreme-hoodie-black-front','supreme-hoodie-black-back']},
+    {n:'Supreme Vertical Logo Hoodie',c:{en:'Heather grey',es:'Gris jaspeado'},img:['supreme-hoodie-grey-front','supreme-hoodie-grey-back']}]},
+  {id:'essentials',name:'Essentials',items:[
+    {n:'Essentials Sweatpants',c:{en:'Black',es:'Negro'},img:['ess-pants-black-front','ess-pants-black-back']},
+    {n:'Essentials Sweatpants',c:{en:'Dark heather grey',es:'Gris oscuro'},img:['ess-pants-grey-front','ess-pants-grey-back']},
+    {n:'Essentials Shorts',c:{en:'Black',es:'Negro'},img:['ess-shorts-black-front','ess-shorts-black-back']},
+    {n:'Essentials Shorts',c:{en:'Light heather grey',es:'Gris claro'},img:['ess-shorts-grey-front','ess-shorts-grey-back']},
+    {n:'Essentials Shorts',c:{en:'Light oatmeal',es:'Avena claro'},img:['ess-shorts-oat-front','ess-shorts-oat-back']}]},
+  {id:'valley-dreams',name:'Valley Dreams',items:[
+    {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'White',es:'Blanco'},img:['valley-dreams-zip-white-front']}]}
 ];
-const T = {en:{new:"New",hot:"Hot",sold:"Sold",size:"Size",dm:"DM for price",swap:"Photo placeholder"},
-           es:{new:"Nuevo",hot:"Top",sold:"Vendido",size:"Talla",dm:"Precio por DM",swap:"Foto de ejemplo"}};
+const T={en:{spin:'Drag to spin',tilt:'Drag to tilt',front:'Front',back:'Back',dm:'DM for price',pieces:n=>n+(n===1?' piece':' pieces'),size:'Ask for sizes'},
+         es:{spin:'Arrastra para girar',tilt:'Arrastra para inclinar',front:'Frente',back:'Atrás',dm:'Precio por DM',pieces:n=>n+(n===1?' pieza':' piezas'),size:'Pregunta por tallas'}};
 let LANG="en";
 function renderGrid(){
   const t=T[LANG];
-  document.getElementById('grid').innerHTML=P.map(p=>`
-    <a class="card${p.tag==='sold'?' is-sold':''}" data-cat="${p.cat}" href="#contact">
-      <div class="pic">${ICON[p.i]}${p.tag?`<span class="tag mono ${p.tag==='sold'?'sold':''}">${t[p.tag]}</span>`:''}<span class="swap mono">${t.swap}</span></div>
-      <div class="info"><div><h3>${p.n}</h3><div class="meta">${p.c}${p.s!=='—'?' · '+t.size+' '+p.s:''}</div></div>
-      <div class="price ph">${p.tag==='sold'?t.sold:t.dm}</div></div>
-    </a>`).join('');
-  applyFilter(document.querySelector('.chip.on').dataset.f);
+  document.getElementById('jump').innerHTML=BR.map(b=>`<a class="chip" href="#b-${b.id}">${b.name}<sup>${b.items.length}</sup></a>`).join('');
+  document.getElementById('shop').innerHTML=BR.map(b=>`
+    <div class="bsec" id="b-${b.id}">
+      <div class="bsec-h"><h3>${b.name}</h3><span class="mono mute">${t.pieces(b.items.length)}</span></div>
+      <div class="grid">${b.items.map(p=>`
+        <div class="card">
+          <div class="spin" data-n="${p.img.length}" role="img" aria-label="${p.n}, ${p.c[LANG]}">
+            <div class="flip">
+              <div class="face"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy" draggable="false"></div>
+              ${p.img[1]?`<div class="face back"><img src="img/${p.img[1]}.jpg" alt="" loading="lazy" draggable="false"></div>`:''}
+            </div>
+            ${p.img[1]?`<span class="side mono">${t.front}</span>`:''}
+            <span class="hint mono">⟲ ${p.img[1]?t.spin:t.tilt}</span>
+          </div>
+          <div class="info"><div><h4>${p.n}</h4><div class="meta">${p.c[LANG]} · ${t.size}</div></div><a class="dm" href="#contact">${t.dm}</a></div>
+        </div>`).join('')}</div>
+    </div>`).join('');
+  document.querySelectorAll('.spin').forEach(initSpin);
 }
-function applyFilter(f){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f))}
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');applyFilter(b.dataset.f)});
+function initSpin(el){
+  const flip=el.querySelector('.flip'),side=el.querySelector('.side'),hint=el.querySelector('.hint'),two=el.dataset.n==='2';
+  let ang=0,start=0,x0=null,y0=0,moved=false,id=null;
+  const set=a=>{flip.style.transform=`rotateY(${a}deg)`;
+    if(side){const n=((Math.round(a/180)%2)+2)%2;side.textContent=n?T[LANG].back:T[LANG].front}};
+  el.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;start=ang;moved=false;id=e.pointerId;flip.classList.remove('ease')});
+  el.addEventListener('pointermove',e=>{
+    if(x0===null||e.pointerId!==id)return;const dx=e.clientX-x0,dy=e.clientY-y0;
+    if(!moved){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)){x0=null;return}moved=true;el.setPointerCapture(id);el.classList.add('drag');hint.style.opacity=0}
+    ang=two?start+dx*.75:Math.max(-35,Math.min(35,dx*.35));set(ang)});
+  const end=()=>{if(x0===null)return;x0=null;el.classList.remove('drag');flip.classList.add('ease');
+    ang=two?Math.round(ang/180)*180:0;set(ang)};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
+  el.tabIndex=0;el.addEventListener('keydown',e=>{if(!two)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){flip.classList.add('ease');ang+=e.key==='ArrowRight'?180:-180;set(ang)}});
+}
 
 /* ---------- EN / ES ---------- */
 const ES={
  "nav.drops":"Drops","nav.how":"Cómo funciona","nav.legit":"Autenticidad","nav.sell":"Véndeme",
  "hero.tl":"Dallas–Fort Worth · Entregas locales","hero.tr":"Drop nuevo cada semana · 100% original",
- "hero.p":"Sp5der, Essentials, Hellstar, Alo y AirPods. Piezas originales, precios justos y entrega la misma semana aquí en DFW.",
+ "hero.p":"Sp5der, Supreme, Essentials, Hellstar, Alo y AirPods. Piezas originales, precios justos y entrega la misma semana aquí en DFW.",
  "hero.s1":"piezas vendidas","hero.s2":"de compradores","cta.shop":"Ver el drop","cta.dm":"Mándame DM",
- "drops.k":"El drop de esta semana","drops.h":"Disponible<br>ahora","drops.p":"Cuando se acaba, se acaba. Toca una pieza para mandarme DM y te la aparto 24 horas.",
- "f.all":"Todo","f.hoodie":"Sudaderas","f.alo":"Alo","f.tech":"Tecnología",
+ "drops.k":"El drop de esta semana","drops.h":"Disponible<br>ahora","drops.p":"Ordenado por marca. Arrastra cualquier pieza para girarla y mándame DM para apartarla 24 horas.",
  "drops.note":"¿No ves tu talla? Mándame DM. Consigo casi cualquier pieza en una semana.","drops.req":"Pedir una pieza",
  "br.k":"Lo que vendo","br.h":"Las marcas","br.p":"Las piezas que todos en la escuela quieren, sin el sobreprecio de las páginas grandes.",
- "br.1":"Sudaderas y pants de telaraña en todos los colores que encuentre.","br.2":"Básicos de Fear of God. Sudaderas, pants y playeras.","br.3":"Sudaderas y playeras gráficas, deslavadas y llamativas.","br.4":"Conjuntos, chamarras y leggings. Nuevos y como nuevos.","br.5":"Pro y estándar. Sellados y con número de serie verificado.",
+ "br.1":"Sudaderas y pants de telaraña en todos los colores que encuentre.","br.2":"Básicos de Fear of God. Sudaderas, pants y playeras.","br.3":"Sudaderas y playeras gráficas, deslavadas y llamativas.","br.4":"Conjuntos, chamarras y leggings. Nuevos y como nuevos.","br.5":"Pro y estándar. Sellados y con número de serie verificado.","br.6":"Sudaderas box logo y logo vertical, los clásicos.",
  "how.k":"Así de fácil","how.h":"Cómo funciona","how.p":"Sin envío y sin esperar dos semanas. La mayoría de pedidos llegan a tus manos en uno o dos días.",
  "how.1h":"Mándame la pieza","how.1p":"Envía una captura o el nombre de lo que quieres, con tu talla.","how.2h":"Apártala","how.2p":"Confirmo que está disponible y te la aparto 24 horas mientras quedamos.","how.3h":"Nos vemos y pagas","how.3p":"Nos vemos en un lugar público en DFW, revisas la pieza y luego pagas.",
  "lg.k":"Nada falso. Nunca.","lg.h":"Original o te devuelvo tu dinero",
@@ -475,7 +498,8 @@ try{const s=localStorage.getItem('ar-lang');if(s==='es')setLang('es')}catch(e){}
   gsap.from('.hero-bg div',{scaleY:0,transformOrigin:'top',duration:1.4,ease:'expo.inOut',stagger:.05});
   gsap.to('#heroTitle',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   ScrollTrigger.batch('.reveal',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.08})});
-  gsap.from('#grid .card',{opacity:0,y:40,duration:.8,ease:'power3.out',stagger:.06,scrollTrigger:{trigger:'#grid',start:'top 85%'}});
+  ScrollTrigger.batch('#shop .card',{start:'top 92%',onEnter:b=>gsap.from(b,{opacity:0,y:40,duration:.8,ease:'power3.out',stagger:.06})});
+  gsap.fromTo('#shop .spin .flip',{rotateY:-28},{rotateY:0,duration:1.2,ease:'elastic.out(1,.5)',stagger:.08,scrollTrigger:{trigger:'#shop',start:'top 70%'},clearProps:'transform'});
 })();
 </script>
 </body>
