@@ -96,6 +96,9 @@ section{padding:clamp(80px,11vw,160px) 0;border-bottom:1px solid var(--line)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
 .face img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .face.back{transform:rotateY(180deg)}
+.s360 .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.track{position:absolute;left:12px;right:12px;bottom:46px;height:2px;background:rgba(0,0,0,.15);z-index:2;pointer-events:none}
+.track i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#000;margin-left:-4px}
 .hint{position:absolute;left:10px;bottom:10px;z-index:2;background:#000;color:#fff;padding:5px 8px;display:flex;gap:6px;align-items:center;pointer-events:none;transition:opacity .3s}
 .side{position:absolute;right:10px;top:10px;z-index:2;background:#000;color:#fff;padding:4px 7px;pointer-events:none}
 .card .info{padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -388,19 +391,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 /* ---------- products (stand-ins: Ayden swaps in real items, photos and prices) ---------- */
 const BR=[
   {id:'sp5der',name:'Sp5der',items:[
+    {n:'Sp5der Web Hoodie',c:{en:'Blue',es:'Azul'},img:['sp5der-hoodie-blue-front','sp5der-hoodie-blue-back']},
+    {n:'Sp5der Web Hoodie',c:{en:'Black',es:'Negro'},img:['sp5der-hoodie-black-front','sp5der-hoodie-black-back']},
     {n:'Sp5der Sweatpants',c:{en:'Heather grey / pink',es:'Gris jaspeado / rosa'},img:['sp5der-pants-grey-front']}]},
   {id:'supreme',name:'Supreme',items:[
     {n:'Supreme Vertical Logo Hoodie',c:{en:'Black',es:'Negro'},img:['supreme-hoodie-black-front','supreme-hoodie-black-back']},
     {n:'Supreme Vertical Logo Hoodie',c:{en:'Heather grey',es:'Gris jaspeado'},img:['supreme-hoodie-grey-front','supreme-hoodie-grey-back']}]},
   {id:'essentials',name:'Essentials',items:[
+    {n:'Essentials Hoodie',c:{en:'Black',es:'Negro'},img:['ess-hoodie-black-front','ess-hoodie-black-back']},
+    {n:'Essentials Hoodie',c:{en:'Light heather grey',es:'Gris claro'},img:['ess-hoodie-grey-back']},
     {n:'Essentials Sweatpants',c:{en:'Black',es:'Negro'},img:['ess-pants-black-front','ess-pants-black-back']},
     {n:'Essentials Sweatpants',c:{en:'Dark heather grey',es:'Gris oscuro'},img:['ess-pants-grey-front','ess-pants-grey-back']},
     {n:'Essentials Shorts',c:{en:'Black',es:'Negro'},img:['ess-shorts-black-front','ess-shorts-black-back']},
     {n:'Essentials Shorts',c:{en:'Light heather grey',es:'Gris claro'},img:['ess-shorts-grey-front','ess-shorts-grey-back']},
     {n:'Essentials Shorts',c:{en:'Light oatmeal',es:'Avena claro'},img:['ess-shorts-oat-front','ess-shorts-oat-back']}]},
+  {id:'hellstar',name:'Hellstar',items:[
+    {n:'Hellstar Hoodie',c:{en:'Washed grey / pink',es:'Gris deslavado / rosa'},img:['hellstar-hoodie-grey-front','hellstar-hoodie-grey-back']},
+    {n:'Hellstar Hoodie',c:{en:'Washed black',es:'Negro deslavado'},img:['hellstar-hoodie-black-front','hellstar-hoodie-black-back']}]},
+  {id:'alo',name:'Alo',items:[
+    {n:'Alo Quarter-Zip Pullover',c:{en:'Black',es:'Negro'},img:['alo-qzip-black-front','alo-qzip-black-back']},
+    {n:'Alo Quarter-Zip Pullover',c:{en:'Heather grey',es:'Gris jaspeado'},img:['alo-qzip-grey-front','alo-qzip-grey-back']},
+    {n:'Alo Sweatpants',c:{en:'Black',es:'Negro'},img:['alo-pants-black-front','alo-pants-black-back']},
+    {n:'Alo Sweatpants',c:{en:'Heather grey',es:'Gris jaspeado'},img:['alo-pants-grey-front','alo-pants-grey-back']}]},
   {id:'valley-dreams',name:'Valley Dreams',items:[
-    {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'White',es:'Blanco'},img:['valley-dreams-zip-white-front']}]}
+    {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'Black',es:'Negro'},img:['valley-dreams-zip-black-front','valley-dreams-zip-black-back']},
+    {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'White',es:'Blanco'},img:['valley-dreams-zip-white-front','valley-dreams-zip-white-back']}]}
 ];
+/* Full 360: add spin:{dir:'spin/<name>',n:36} to a product, with frames spin/<name>/01.jpg ... 36.jpg (turning left to right). */
 const T={en:{spin:'Drag to spin',tilt:'Drag to tilt',front:'Front',back:'Back',dm:'DM for price',pieces:n=>n+(n===1?' piece':' pieces'),size:'Ask for sizes'},
          es:{spin:'Arrastra para girar',tilt:'Arrastra para inclinar',front:'Frente',back:'Atrás',dm:'Precio por DM',pieces:n=>n+(n===1?' pieza':' piezas'),size:'Pregunta por tallas'}};
 let LANG="en";
@@ -412,6 +429,13 @@ function renderGrid(){
       <div class="bsec-h"><h3>${b.name}</h3><span class="mono mute">${t.pieces(b.items.length)}</span></div>
       <div class="grid">${b.items.map(p=>`
         <div class="card">
+          ${p.spin?`
+          <div class="spin s360" data-n="${p.spin.n}" data-dir="${p.spin.dir}" role="img" aria-label="${p.n}, ${p.c[LANG]}, 360 view">
+            <img class="frame" src="${p.spin.dir}/01.jpg" alt="" draggable="false">
+            <span class="side mono">360°</span>
+            <span class="hint mono">⟲ ${t.spin}</span>
+            <span class="track"><i></i></span>
+          </div>`:`
           <div class="spin" data-n="${p.img.length}" role="img" aria-label="${p.n}, ${p.c[LANG]}">
             <div class="flip">
               <div class="face"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy" draggable="false"></div>
@@ -419,11 +443,30 @@ function renderGrid(){
             </div>
             ${p.img[1]?`<span class="side mono">${t.front}</span>`:''}
             <span class="hint mono">⟲ ${p.img[1]?t.spin:t.tilt}</span>
-          </div>
+          </div>`}
           <div class="info"><div><h4>${p.n}</h4><div class="meta">${p.c[LANG]} · ${t.size}</div></div><a class="dm" href="#contact">${t.dm}</a></div>
         </div>`).join('')}</div>
     </div>`).join('');
-  document.querySelectorAll('.spin').forEach(initSpin);
+  document.querySelectorAll('.spin:not(.s360)').forEach(initSpin);document.querySelectorAll('.s360').forEach(init360);
+}
+function init360(el){
+  const n=+el.dataset.n,dir=el.dataset.dir,img=el.querySelector('.frame'),bar=el.querySelector('.track i'),hint=el.querySelector('.hint');
+  const src=k=>`${dir}/${String(k+1).padStart(2,'0')}.jpg`,cache=[];
+  let f=0,x0=null,f0=0,id=null,loaded=false;
+  const load=()=>{if(loaded)return;loaded=true;for(let k=0;k<n;k++){const im=new Image();im.src=src(k);cache.push(im)}};
+  const show=k=>{f=((Math.round(k)%n)+n)%n;img.src=src(f);bar.style.left=(f/n*100)+'%'};
+  el.addEventListener('pointerenter',load);el.addEventListener('touchstart',load,{passive:true});
+  el.addEventListener('pointerdown',e=>{load();x0=e.clientX;f0=f;id=e.pointerId});
+  el.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;const dx=e.clientX-x0;
+    if(Math.abs(dx)>6&&!el.classList.contains('drag')){el.classList.add('drag');el.setPointerCapture(id);hint.style.opacity=0}
+    show(f0-dx/(el.clientWidth/n)*1.4)});
+  const end=()=>{x0=null;el.classList.remove('drag')};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(f+1);if(e.key==='ArrowLeft')show(f-1)});
+  // one slow turn the first time it scrolls into view
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();load();let k=0;
+      const tick=()=>{if(el.classList.contains('drag')||k>=n)return;show(k++);setTimeout(tick,55)};setTimeout(tick,400)},{threshold:.6});io.observe(el)}
 }
 function initSpin(el){
   const flip=el.querySelector('.flip'),side=el.querySelector('.side'),hint=el.querySelector('.hint'),two=el.dataset.n==='2';
