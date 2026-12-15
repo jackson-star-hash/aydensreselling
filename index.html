@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aydens Reselling · DFW streetwear, 100% legit</title>
-<meta name="description" content="Aydens Reselling: Sp5der, Essentials, Hellstar, Alo and AirPods in DFW. Authentic pieces, local meetups, fair prices.">
+<title>Aydens Reselling · DFW streetwear, $40 a piece</title>
+<meta name="description" content="Aydens Reselling: Sp5der, Supreme, Essentials, Hellstar, Alo and Valley Dreams in DFW. Every piece $40.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black,sans-serif' font-size='40' fill='%23fff'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:200
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:50;mix-blend-mode:difference}
+header{position:fixed;inset:0 0 auto;z-index:50;background:#000;border-bottom:1px solid #1a1a1a}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-family:var(--display);font-size:26px;letter-spacing:.02em;line-height:1}
 .logo span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;display:block;margin-top:3px}
@@ -131,36 +131,12 @@ section{padding:clamp(80px,11vw,160px) 0;border-bottom:1px solid var(--line)}
 .step p{color:#333;max-width:34ch}
 @media(max-width:860px){.steps{grid-template-columns:1fr}.step,.step+.step{padding:28px 0;border-right:0;border-bottom:1px solid #ccc}}
 
-/* legit */
-.legit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
-.legit h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,8.5vw,140px);line-height:.88}
-.checks{list-style:none;border-top:1px solid var(--line)}
-.checks li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
-.checks li span{font-family:var(--mono);font-size:13px;color:var(--mute);padding-top:4px}
-.checks h3{font-size:20px;margin-bottom:4px}
-.checks p{color:var(--soft)}
-@media(max-width:860px){.legit{grid-template-columns:1fr}}
-
 /* reviews */
 .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .rev{border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:260px}
 .rev q{font-size:21px;line-height:1.35;quotes:none}
 .rev .who{display:flex;justify-content:space-between;color:var(--mute)}
 @media(max-width:900px){.revs{grid-template-columns:1fr}}
-
-/* sell to me */
-.sell{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px)}
-.sell h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,8vw,130px);line-height:.88;margin-bottom:22px}
-.sell p{color:#333;max-width:44ch;margin-bottom:26px}
-form{display:grid;gap:12px}
-.light .btn{border-color:#000}
-.light .btn.solid{background:#000;color:#fff}.light .btn.solid:hover{background:#fff;color:#000}
-label{display:grid;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-input,select,textarea{font:inherit;font-family:var(--body);font-size:16px;text-transform:none;letter-spacing:0;padding:14px 14px;border:1px solid #000;background:#fff;color:#000;border-radius:0;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid #000;outline-offset:2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ok{display:none;padding:14px;background:#000;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.1em}
-@media(max-width:860px){.sell{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 
 /* faq */
 .faq{max-width:980px}
@@ -183,7 +159,34 @@ details p{padding:0 0 26px;color:var(--soft);max-width:65ch}
 footer{padding:28px 0 100px;color:var(--mute);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-/* mobile sticky DM */
+/* shop buy row + bag */
+.price{font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
+.buy{display:flex;gap:8px;padding:0 16px 16px}
+.sz{width:72px;flex:none;background:#000;color:#fff;border:1px solid #444;padding:0 8px;height:44px;font:inherit;font-family:var(--mono);font-size:12px}
+.add{flex:1;height:44px;background:#fff;color:#000;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #fff;transition:.2s}
+.add:hover{background:#000;color:#fff}.add.ok{background:#000;color:#fff}
+.bagbtn{border:1px solid #fff;border-radius:99px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.bagbtn b{display:inline-block;min-width:18px;margin-left:4px;background:#fff;color:#000;border-radius:99px;padding:0 5px;text-align:center}
+.bagbtn.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.15)}}
+.bag{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);opacity:0;transition:opacity .3s}
+.bag.on{opacity:1}
+.bag-in{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#000;border-left:1px solid #333;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
+.bag.on .bag-in{transform:none}
+.bag-h{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.bag-h h3{font-family:var(--display);font-weight:400;font-size:36px;text-transform:uppercase}
+.bag .x{font-size:28px;width:44px;height:44px}
+#bagList{list-style:none;flex:1;overflow:auto;padding:0 20px}
+#bagList li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+#bagList li.empty{display:block;color:var(--mute)}
+#bagList img{width:64px;height:64px;object-fit:contain;background:#fff}
+#bagList small{display:block;color:var(--mute)}
+.rm{color:var(--mute);font-size:12px;text-decoration:underline;margin-top:4px}
+.bag-f{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-size:18px}.tot b{font-family:var(--display);font-weight:400;font-size:30px}
+#checkout:disabled{opacity:.4;pointer-events:none}
+@media(max-width:760px){.buy{padding:0 12px 12px}.sz{width:58px}.add{font-size:10px;letter-spacing:.06em}.bagbtn span{display:none}}
+
+/* mobile sticky bag */
 .dm-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none}
 .dm-bar a{display:flex;justify-content:center;gap:10px;background:#fff;color:#000;padding:16px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #000}
 @media(max-width:760px){.dm-bar{display:block}}
@@ -198,13 +201,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Aydens Reselling home">AYDENS<span>RESELLING · DFW</span></a>
     <ul>
-      <li><a href="#drops" data-i="nav.drops">Drops</a></li>
-      <li><a href="#how" data-i="nav.how">How it works</a></li>
-      <li><a href="#legit" data-i="nav.legit">Legit check</a></li>
-      <li><a href="#sell" data-i="nav.sell">Sell to me</a></li>
+      <li><a href="#drops" data-i="nav.shop">Shop</a></li>
+      <li><a href="#brands" data-i="nav.brands">Brands</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" data-i="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-r">
+      <button class="bagbtn" id="bagBtn" aria-label="Open bag"><span data-i="bag.t">Bag</span> <b id="bagN">0</b></button>
       <button class="lang" id="lang" aria-label="Switch language"><b class="on" data-l="en">EN</b> / <b data-l="es">ES</b></button>
     </div>
   </div>
@@ -214,20 +217,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <section class="hero" style="padding-bottom:0">
     <div class="hero-bg" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
     <div class="hero-top mono">
-      <span data-i="hero.tl">Dallas–Fort Worth · Local meetups</span>
-      <span data-i="hero.tr">New drop every week · 100% authentic</span>
+      <span data-i="hero.tl">Dallas–Fort Worth streetwear</span>
+      <span data-i="hero.tr">New drop every week · Every piece $40</span>
     </div>
     <div class="wrap">
       <h1 id="heroTitle"><span class="line">Aydens</span><br><span class="line o">Reselling</span></h1>
       <div class="hero-foot">
-        <p data-i="hero.p">Sp5der, Supreme, Essentials, Hellstar, Alo and AirPods. Real pieces, fair prices, picked up the same week right here in DFW.</p>
+        <p data-i="hero.p">Sp5der, Supreme, Essentials, Hellstar, Alo and Valley Dreams. Every piece is $40, right here in DFW.</p>
         <div class="stat-row">
-          <div class="stat"><b class="ph">000+</b><small data-i="hero.s1">pieces sold</small></div>
-          <div class="stat"><b class="ph">0.0★</b><small data-i="hero.s2">from buyers</small></div>
+          <div class="stat"><b>$40</b><small data-i="hero.s1">every piece</small></div>
+          <div class="stat"><b id="pieceCount">21</b><small data-i="hero.s2">pieces in stock</small></div>
         </div>
         <div class="ctas">
-          <a class="btn solid" href="#drops"><span data-i="cta.shop">Shop the drop</span> <span class="arr">→</span></a>
-          <a class="btn" href="#contact" data-i="cta.dm">DM me</a>
+          <a class="btn solid" href="#drops"><span data-i="cta.shop">Shop now</span> <span class="arr">→</span></a>
         </div>
       </div>
     </div>
@@ -235,8 +237,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   <div class="marquee" aria-hidden="true">
     <div class="track">
-      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i></span>
-      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>AirPods<i>✦</i></span>
+      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i></span>
+      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i></span>
     </div>
   </div>
 
@@ -245,119 +247,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head reveal">
         <div><span class="kicker mono" data-i="drops.k">This week's drop</span><h2 data-i="drops.h">In stock<br>now</h2></div>
-        <p data-i="drops.p">Sorted by brand. Drag any piece to spin it around, then DM me and I'll hold it for you for 24 hours.</p>
+        <p data-i="drops.p">Sorted by brand. Every piece is $40. Drag a photo to spin it around.</p>
       </div>
       <nav class="jump" id="jump" aria-label="Brands"></nav>
       <div id="shop"></div>
-      <div class="drops-foot reveal">
-        <span data-i="drops.note">Don't see your size? DM me. I can source most pieces in about a week.</span>
-        <a class="btn" href="#contact"><span data-i="drops.req">Request a piece</span> <span class="arr">→</span></a>
-      </div>
     </div>
   </section>
 
   <!-- BRANDS -->
-  <section style="padding-bottom:0">
+  <section id="brands" style="padding-bottom:0">
     <div class="wrap sec-head reveal">
       <div><span class="kicker mono" data-i="br.k">What I carry</span><h2 data-i="br.h">The brands</h2></div>
-      <p data-i="br.p">The pieces everyone at school is asking about, without the resale markup from the big sites.</p>
+      <p data-i="br.p">The pieces everyone is asking about, all at one price.</p>
     </div>
     <div class="brands">
-      <div class="brand reveal"><span class="mono">01</span><div><b>Sp5der</b><p class="mute" data-i="br.1">Web hoodies and sweats in every color I can find.</p></div></div>
-      <div class="brand reveal"><span class="mono">02</span><div><b>Supreme</b><p class="mute" data-i="br.6">Box logo and vertical logo hoodies, the classics.</p></div></div>
-      <div class="brand reveal"><span class="mono">03</span><div><b>Essentials</b><p class="mute" data-i="br.2">Fear of God basics. Hoodies, sweats, tees.</p></div></div>
-      <div class="brand reveal"><span class="mono">04</span><div><b>Hellstar</b><p class="mute" data-i="br.3">Graphic hoodies and tees, washed and loud.</p></div></div>
-      <div class="brand reveal"><span class="mono">05</span><div><b>Alo</b><p class="mute" data-i="br.4">Sets, jackets and leggings. New and like-new.</p></div></div>
-      <div class="brand reveal"><span class="mono">06</span><div><b>AirPods</b><p class="mute" data-i="br.5">Pro and standard. Sealed, serial checked.</p></div></div>
+      <div class="brand reveal"><span class="mono">01</span><div><b>Sp5der</b><p class="mute" data-i="br.1">Web hoodies and sweatpants.</p></div></div>
+      <div class="brand reveal"><span class="mono">02</span><div><b>Supreme</b><p class="mute" data-i="br.6">Vertical logo hoodies.</p></div></div>
+      <div class="brand reveal"><span class="mono">03</span><div><b>Essentials</b><p class="mute" data-i="br.2">Hoodies, sweatpants and shorts.</p></div></div>
+      <div class="brand reveal"><span class="mono">04</span><div><b>Hellstar</b><p class="mute" data-i="br.3">Washed graphic hoodies.</p></div></div>
+      <div class="brand reveal"><span class="mono">05</span><div><b>Alo</b><p class="mute" data-i="br.4">Quarter-zips and sweatpants.</p></div></div>
+      <div class="brand reveal"><span class="mono">06</span><div><b>Valley Dreams</b><p class="mute" data-i="br.5">Rhinestone zip hoodies, black and white.</p></div></div>
     </div>
   </section>
 
-  <!-- HOW -->
-  <section id="how" class="light">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><span class="kicker mono" data-i="how.k">Easy as</span><h2 data-i="how.h">How it works</h2></div>
-        <p data-i="how.p">No shipping fees, no waiting two weeks. Most orders are in your hands in a day or two.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><span class="n">01</span><h3 data-i="how.1h">DM the piece</h3><p data-i="how.1p">Send a screenshot or the name of what you want, plus your size.</p></div>
-        <div class="step reveal"><span class="n">02</span><h3 data-i="how.2h">Lock it in</h3><p data-i="how.2p">I confirm it's available and hold it for 24 hours while we set up a time.</p></div>
-        <div class="step reveal"><span class="n">03</span><h3 data-i="how.3h">Meet up and pay</h3><p data-i="how.3p">Meet at a public spot in DFW, check the piece in person, then pay.</p></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- LEGIT -->
-  <section id="legit">
-    <div class="wrap legit">
-      <div class="reveal">
-        <span class="kicker mono" data-i="lg.k">No fakes. Ever.</span>
-        <h2 data-i="lg.h">Legit or your money back</h2>
-      </div>
-      <ul class="checks">
-        <li class="reveal"><span>01</span><div><h3 data-i="lg.1h">Checked before it's listed</h3><p data-i="lg.1p">Tags, stitching, prints and receipts get checked on every piece before it goes up.</p></div></li>
-        <li class="reveal"><span>02</span><div><h3 data-i="lg.2h">Inspect it in person</h3><p data-i="lg.2p">You see and touch the piece at the meetup before any money changes hands.</p></div></li>
-        <li class="reveal"><span>03</span><div><h3 data-i="lg.3h">AirPods serial checked</h3><p data-i="lg.3p">Every pair is checked against Apple's coverage page so you know it's real.</p></div></li>
-        <li class="reveal"><span>04</span><div><h3 data-i="lg.4h">Money-back promise</h3><p data-i="lg.4p" class="ph">If anything I sold you turns out fake, you get a full refund. (Ayden to confirm wording.)</p></div></li>
-      </ul>
-    </div>
-  </section>
 
   <!-- REVIEWS -->
   <section>
     <div class="wrap">
       <div class="sec-head reveal">
         <div><span class="kicker mono" data-i="rv.k">Buyers say</span><h2 data-i="rv.h">Reviews</h2></div>
-        <p data-i="rv.p">Placeholder reviews. Swap in real ones from Ayden's DMs or Instagram before this goes live.</p>
+        <p data-i="rv.p">Placeholder reviews. Swap in real ones before this goes live.</p>
       </div>
       <div class="revs">
-        <div class="rev reveal ph"><q data-i="rv.1">“Got my Sp5der hoodie the next day. Way cheaper than online and it was legit.”</q><div class="who mono"><span>Buyer name</span><span>Plano</span></div></div>
-        <div class="rev reveal ph"><q data-i="rv.2">“Super easy meetup, let me check everything first. Already bought twice.”</q><div class="who mono"><span>Buyer name</span><span>Frisco</span></div></div>
-        <div class="rev reveal ph"><q data-i="rv.3">“Found me the Alo set in my size when every site was sold out.”</q><div class="who mono"><span>Buyer name</span><span>Allen</span></div></div>
+        <div class="rev reveal ph"><q data-i="rv.1">“Got my Sp5der hoodie the next day. Way cheaper than anywhere online.”</q><div class="who mono"><span>Buyer name</span><span>Plano</span></div></div>
+        <div class="rev reveal ph"><q data-i="rv.2">“Super easy to order. Already bought twice.”</q><div class="who mono"><span>Buyer name</span><span>Frisco</span></div></div>
+        <div class="rev reveal ph"><q data-i="rv.3">“Got the Alo quarter-zip in my size when every site was sold out.”</q><div class="who mono"><span>Buyer name</span><span>Allen</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- SELL -->
-  <section id="sell" class="light">
-    <div class="wrap sell">
-      <div class="reveal">
-        <span class="kicker mono" data-i="sl.k">Cleaning out your closet?</span>
-        <h2 data-i="sl.h">Sell or trade to me</h2>
-        <p data-i="sl.p">I buy and trade Sp5der, Essentials, Hellstar, Alo and AirPods. Send a few photos and I'll get back to you with an offer.</p>
-        <a class="btn solid" href="#contact"><span data-i="sl.dm">Or just DM photos</span> <span class="arr">→</span></a>
-      </div>
-      <form id="sellForm" class="reveal" novalidate>
-        <div class="row2">
-          <label><span data-i="fm.name">Your name</span><input required name="name" autocomplete="given-name"></label>
-          <label><span data-i="fm.contact">Instagram or phone</span><input required name="contact"></label>
-        </div>
-        <div class="row2">
-          <label><span data-i="fm.brand">Brand</span>
-            <select name="brand"><option>Sp5der</option><option>Essentials</option><option>Hellstar</option><option>Alo</option><option>AirPods</option><option data-i="fm.other">Other</option></select>
-          </label>
-          <label><span data-i="fm.want">I want to</span>
-            <select name="type"><option data-i="fm.sellopt">Sell</option><option data-i="fm.tradeopt">Trade</option></select>
-          </label>
-        </div>
-        <label><span data-i="fm.desc">Item, size and condition</span><textarea name="desc" rows="4"></textarea></label>
-        <button class="btn solid" type="submit" style="justify-content:center"><span data-i="fm.send">Get an offer</span></button>
-        <div class="ok" id="ok" data-i="fm.ok">Sent. Demo only: this form isn't connected yet.</div>
-      </form>
-    </div>
-  </section>
 
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal"><div><span class="kicker mono" data-i="fq.k">Questions</span><h2>FAQ</h2></div></div>
       <div class="faq">
-        <details><summary><span data-i="fq.1q">Is everything authentic?</span><i>+</i></summary><p data-i="fq.1a">Yes. Every piece is checked before it's listed, and you can inspect it in person before you pay.</p></details>
-        <details><summary><span data-i="fq.2q">Where do we meet?</span><i>+</i></summary><p data-i="fq.2a" class="ph">Public spots around DFW, like shopping center parking lots. (Ayden to add his usual meetup areas.)</p></details>
-        <details><summary><span data-i="fq.3q">How do I pay?</span><i>+</i></summary><p data-i="fq.3a" class="ph">Cash, Zelle, Cash App or Apple Pay at the meetup. (Ayden to confirm.)</p></details>
-        <details><summary><span data-i="fq.4q">Can you hold something for me?</span><i>+</i></summary><p data-i="fq.4a">Yes, for 24 hours once we've set up a meetup time.</p></details>
-        <details><summary><span data-i="fq.5q">Do you ship?</span><i>+</i></summary><p data-i="fq.5a" class="ph">Local meetups only for now. (Ayden to confirm.)</p></details>
-        <details><summary><span data-i="fq.6q">Can you find something you don't have?</span><i>+</i></summary><p data-i="fq.6a">Usually. DM me the piece and size and I'll tell you if I can get it and how long it'll take.</p></details>
+        <details><summary><span data-i="fq.1q">How much is everything?</span><i>+</i></summary><p data-i="fq.1a">Every piece is $40.</p></details>
+        <details><summary><span data-i="fq.2q">How do I get my order?</span><i>+</i></summary><p data-i="fq.2a" class="ph">Local pickup in DFW or shipping. (Ayden to confirm.)</p></details>
+        <details><summary><span data-i="fq.3q">How do I pay?</span><i>+</i></summary><p data-i="fq.3a" class="ph">Card, Apple Pay or Cash App at checkout. (Ayden to confirm.)</p></details>
+        <details><summary><span data-i="fq.4q">What sizes do you have?</span><i>+</i></summary><p data-i="fq.4a">Pick your size on each piece before adding it to your bag.</p></details>
+        <details><summary><span data-i="fq.5q">Can I return something?</span><i>+</i></summary><p data-i="fq.5a" class="ph">Return policy to be added. (Ayden to confirm.)</p></details>
       </div>
     </div>
   </section>
@@ -365,13 +305,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <!-- CONTACT -->
   <section id="contact" class="contact" style="border-bottom:0">
     <div class="wrap">
-      <span class="kicker mono reveal" data-i="ct.k">Fastest way to buy</span>
+      <span class="kicker mono reveal" data-i="ct.k">Questions about an order?</span>
       <a class="big-link reveal ph" href="#" aria-label="Instagram"><small>Instagram</small>@handle</a>
       <a class="big-link reveal ph" href="#" aria-label="Text"><small data-i="ct.text">Text</small>(000) 000-0000</a>
       <div class="info-row reveal">
         <div><small class="mono" data-i="ct.area">Area</small><span data-i="ct.areav">Dallas–Fort Worth</span></div>
-        <div><small class="mono" data-i="ct.reply">Replies</small><span data-i="ct.replyv" class="ph">Usually within a few hours</span></div>
-        <div><small class="mono" data-i="ct.meet">Meetups</small><span data-i="ct.meetv" class="ph">After school and weekends</span></div>
+        <div><small class="mono" data-i="ct.price">Price</small><span data-i="ct.pricev">$40 every piece</span></div>
+        <div><small class="mono" data-i="ct.drop">Drops</small><span data-i="ct.dropv">New pieces every week</span></div>
         <div><small class="mono">TikTok</small><span class="ph">@handle</span></div>
       </div>
     </div>
@@ -385,13 +325,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="dm-bar"><a href="#contact"><span data-i="cta.dm">DM me</span> →</a></div>
+<div class="dm-bar" id="dmBar"><a href="#" id="bagBar"><span data-i="bag.view">View bag</span> · <b id="bagBarN">0</b> · <b id="bagBarT">$0</b></a></div>
+
+<aside class="bag" id="bag" aria-label="Your bag" hidden>
+  <div class="bag-in">
+    <div class="bag-h"><h3 data-i="bag.h">Your bag</h3><button class="x" id="bagClose" aria-label="Close">×</button></div>
+    <ul id="bagList"></ul>
+    <div class="bag-f">
+      <div class="tot"><span data-i="bag.total">Total</span><b id="bagTotal">$0</b></div>
+      <button class="btn solid" id="checkout" style="width:100%;justify-content:center"><span data-i="bag.co">Checkout</span></button>
+      <p class="mono mute" id="coNote" hidden data-i="bag.note">Demo: checkout connects to payments at launch.</p>
+    </div>
+  </div>
+</aside>
 
 <script>
 /* ---------- products (stand-ins: Ayden swaps in real items, photos and prices) ---------- */
 const BR=[
   {id:'sp5der',name:'Sp5der',items:[
-    {n:'Sp5der Web Hoodie',c:{en:'Blue',es:'Azul'},img:['sp5der-hoodie-blue-front','sp5der-hoodie-blue-back']},
+    {n:'Sp5der Web Hoodie',c:{en:'Blue',es:'Azul'},img:['sp5der-hoodie-blue-front','sp5der-hoodie-blue-back'],spin:{dir:'spin/sp5der-hoodie-blue',n:36}},
     {n:'Sp5der Web Hoodie',c:{en:'Black',es:'Negro'},img:['sp5der-hoodie-black-front','sp5der-hoodie-black-back']},
     {n:'Sp5der Sweatpants',c:{en:'Heather grey / pink',es:'Gris jaspeado / rosa'},img:['sp5der-pants-grey-front']}]},
   {id:'supreme',name:'Supreme',items:[
@@ -418,8 +370,9 @@ const BR=[
     {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'White',es:'Blanco'},img:['valley-dreams-zip-white-front','valley-dreams-zip-white-back']}]}
 ];
 /* Full 360: add spin:{dir:'spin/<name>',n:36} to a product, with frames spin/<name>/01.jpg ... 36.jpg (turning left to right). */
-const T={en:{spin:'Drag to spin',tilt:'Drag to tilt',front:'Front',back:'Back',dm:'DM for price',pieces:n=>n+(n===1?' piece':' pieces'),size:'Ask for sizes'},
-         es:{spin:'Arrastra para girar',tilt:'Arrastra para inclinar',front:'Frente',back:'Atrás',dm:'Precio por DM',pieces:n=>n+(n===1?' pieza':' piezas'),size:'Pregunta por tallas'}};
+const PRICE=40,SIZES=['S','M','L','XL'];
+const T={en:{add:'Add to bag',added:'Added',sizeL:'Size',empty:'Your bag is empty.',remove:'Remove',spin:'Drag to spin',tilt:'Drag to tilt',front:'Front',back:'Back',dm:'DM for price',pieces:n=>n+(n===1?' piece':' pieces'),size:'Ask for sizes'},
+         es:{add:'Agregar',added:'Agregado',sizeL:'Talla',empty:'Tu bolsa está vacía.',remove:'Quitar',spin:'Arrastra para girar',tilt:'Arrastra para inclinar',front:'Frente',back:'Atrás',dm:'Precio por DM',pieces:n=>n+(n===1?' pieza':' piezas'),size:'Pregunta por tallas'}};
 let LANG="en";
 function renderGrid(){
   const t=T[LANG];
@@ -444,7 +397,8 @@ function renderGrid(){
             ${p.img[1]?`<span class="side mono">${t.front}</span>`:''}
             <span class="hint mono">⟲ ${p.img[1]?t.spin:t.tilt}</span>
           </div>`}
-          <div class="info"><div><h4>${p.n}</h4><div class="meta">${p.c[LANG]} · ${t.size}</div></div><a class="dm" href="#contact">${t.dm}</a></div>
+          <div class="info"><div><h4>${p.n}</h4><div class="meta">${p.c[LANG]}</div></div><b class="price">$${PRICE}</b></div>
+          <div class="buy"><select class="sz" aria-label="${t.sizeL}">${SIZES.map(z=>`<option>${z}</option>`).join('')}</select><button class="add" data-k="${b.id}|${p.img[0]}">${t.add}</button></div>
         </div>`).join('')}</div>
     </div>`).join('');
   document.querySelectorAll('.spin:not(.s360)').forEach(initSpin);document.querySelectorAll('.s360').forEach(init360);
@@ -484,31 +438,46 @@ function initSpin(el){
   el.tabIndex=0;el.addEventListener('keydown',e=>{if(!two)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){flip.classList.add('ease');ang+=e.key==='ArrowRight'?180:-180;set(ang)}});
 }
 
+/* ---------- bag ---------- */
+let BAG=[];try{BAG=JSON.parse(localStorage.getItem('ar-bag'))||[]}catch(e){}
+const ALL=BR.flatMap(b=>b.items.map(p=>({...p,key:b.id+'|'+p.img[0]})));
+document.getElementById('pieceCount').textContent=ALL.length;
+const saveBag=()=>{try{localStorage.setItem('ar-bag',JSON.stringify(BAG))}catch(e){}};
+function renderBag(){
+  const t=T[LANG],n=BAG.length,tot='$'+n*PRICE;
+  bagN.textContent=n;bagBarN.textContent=n;bagBarT.textContent=tot;bagTotal.textContent=tot;
+  bagList.innerHTML=n?BAG.map((x,i)=>{const p=ALL.find(q=>q.key===x.k);if(!p)return'';
+    return`<li><img src="img/${p.img[0]}.jpg" alt=""><div><b>${p.n}</b><small>${p.c[LANG]} · ${x.s}</small><button class="rm" data-i2="${i}">${t.remove}</button></div><span>$${PRICE}</span></li>`}).join(''):`<li class="empty">${t.empty}</li>`;
+  checkout.disabled=!n;
+}
+const openBag=()=>{bag.hidden=false;requestAnimationFrame(()=>bag.classList.add('on'));renderBag()};
+const closeBag=()=>{bag.classList.remove('on');setTimeout(()=>bag.hidden=true,300)};
+bagBtn.onclick=openBag;bagBar.onclick=e=>{e.preventDefault();openBag()};bagClose.onclick=closeBag;
+bag.onclick=e=>{if(e.target===bag)closeBag();const r=e.target.closest('.rm');if(r){BAG.splice(+r.dataset.i2,1);saveBag();renderBag()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bag.hidden)closeBag()});
+checkout.onclick=()=>{coNote.hidden=false};
+document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;
+  const s=b.parentElement.querySelector('.sz').value;BAG.push({k:b.dataset.k,s});saveBag();renderBag();
+  b.textContent=T[LANG].added+' ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=T[LANG].add;b.classList.remove('ok')},1400);
+  bagBtn.classList.remove('bump');void bagBtn.offsetWidth;bagBtn.classList.add('bump')});
+
 /* ---------- EN / ES ---------- */
 const ES={
- "nav.drops":"Drops","nav.how":"Cómo funciona","nav.legit":"Autenticidad","nav.sell":"Véndeme",
- "hero.tl":"Dallas–Fort Worth · Entregas locales","hero.tr":"Drop nuevo cada semana · 100% original",
- "hero.p":"Sp5der, Supreme, Essentials, Hellstar, Alo y AirPods. Piezas originales, precios justos y entrega la misma semana aquí en DFW.",
- "hero.s1":"piezas vendidas","hero.s2":"de compradores","cta.shop":"Ver el drop","cta.dm":"Mándame DM",
- "drops.k":"El drop de esta semana","drops.h":"Disponible<br>ahora","drops.p":"Ordenado por marca. Arrastra cualquier pieza para girarla y mándame DM para apartarla 24 horas.",
- "drops.note":"¿No ves tu talla? Mándame DM. Consigo casi cualquier pieza en una semana.","drops.req":"Pedir una pieza",
- "br.k":"Lo que vendo","br.h":"Las marcas","br.p":"Las piezas que todos en la escuela quieren, sin el sobreprecio de las páginas grandes.",
- "br.1":"Sudaderas y pants de telaraña en todos los colores que encuentre.","br.2":"Básicos de Fear of God. Sudaderas, pants y playeras.","br.3":"Sudaderas y playeras gráficas, deslavadas y llamativas.","br.4":"Conjuntos, chamarras y leggings. Nuevos y como nuevos.","br.5":"Pro y estándar. Sellados y con número de serie verificado.","br.6":"Sudaderas box logo y logo vertical, los clásicos.",
- "how.k":"Así de fácil","how.h":"Cómo funciona","how.p":"Sin envío y sin esperar dos semanas. La mayoría de pedidos llegan a tus manos en uno o dos días.",
- "how.1h":"Mándame la pieza","how.1p":"Envía una captura o el nombre de lo que quieres, con tu talla.","how.2h":"Apártala","how.2p":"Confirmo que está disponible y te la aparto 24 horas mientras quedamos.","how.3h":"Nos vemos y pagas","how.3p":"Nos vemos en un lugar público en DFW, revisas la pieza y luego pagas.",
- "lg.k":"Nada falso. Nunca.","lg.h":"Original o te devuelvo tu dinero",
- "lg.1h":"Revisada antes de publicarla","lg.1p":"Reviso etiquetas, costuras, estampados y recibos de cada pieza antes de subirla.","lg.2h":"Revísala en persona","lg.2p":"Ves y tocas la pieza en la entrega antes de pagar.","lg.3h":"AirPods verificados","lg.3p":"Cada par se revisa en la página de cobertura de Apple para que sepas que es original.","lg.4h":"Garantía de reembolso","lg.4p":"Si algo que te vendí resulta falso, te devuelvo todo. (Ayden debe confirmar.)",
- "rv.k":"Lo que dicen","rv.h":"Reseñas","rv.p":"Reseñas de ejemplo. Cambiar por reseñas reales de los DMs o Instagram de Ayden antes de publicar.",
- "rv.1":"“Me llegó mi sudadera Sp5der al día siguiente. Más barata que en línea y original.”","rv.2":"“Entrega súper fácil, me dejó revisar todo primero. Ya compré dos veces.”","rv.3":"“Me consiguió el conjunto Alo en mi talla cuando estaba agotado en todos lados.”",
- "sl.k":"¿Limpiando tu clóset?","sl.h":"Véndeme o cambia","sl.p":"Compro y cambio Sp5der, Essentials, Hellstar, Alo y AirPods. Manda unas fotos y te hago una oferta.","sl.dm":"O manda fotos por DM",
- "fm.name":"Tu nombre","fm.contact":"Instagram o teléfono","fm.brand":"Marca","fm.want":"Quiero","fm.other":"Otra","fm.sellopt":"Vender","fm.tradeopt":"Cambiar","fm.desc":"Pieza, talla y estado","fm.send":"Recibir oferta","fm.ok":"Enviado. Solo demo: este formulario aún no está conectado.",
- "fq.k":"Preguntas","fq.1q":"¿Todo es original?","fq.1a":"Sí. Reviso cada pieza antes de publicarla y puedes revisarla en persona antes de pagar.",
- "fq.2q":"¿Dónde nos vemos?","fq.2a":"En lugares públicos de DFW, como estacionamientos de centros comerciales. (Ayden agregará sus zonas.)",
- "fq.3q":"¿Cómo pago?","fq.3a":"Efectivo, Zelle, Cash App o Apple Pay en la entrega. (Ayden debe confirmar.)",
- "fq.4q":"¿Me puedes apartar algo?","fq.4a":"Sí, por 24 horas una vez que acordemos la hora.",
- "fq.5q":"¿Haces envíos?","fq.5a":"Por ahora solo entregas locales. (Ayden debe confirmar.)",
- "fq.6q":"¿Puedes conseguir algo que no tienes?","fq.6a":"Casi siempre. Mándame la pieza y la talla y te digo si la consigo y cuánto tarda.",
- "ct.k":"La forma más rápida de comprar","ct.text":"Mensaje","ct.area":"Zona","ct.areav":"Dallas–Fort Worth","ct.reply":"Respuesta","ct.replyv":"Normalmente en pocas horas","ct.meet":"Entregas","ct.meetv":"Después de clases y fines de semana",
+ "nav.shop":"Tienda","nav.brands":"Marcas","nav.contact":"Contacto","bag.t":"Bolsa","bag.view":"Ver bolsa","bag.h":"Tu bolsa","bag.total":"Total","bag.co":"Pagar","bag.note":"Demo: el pago se conecta al lanzar.","ct.price":"Precio","ct.pricev":"$40 cada pieza","ct.drop":"Drops","ct.dropv":"Piezas nuevas cada semana",
+ "hero.tl":"Streetwear en Dallas–Fort Worth","hero.tr":"Drop nuevo cada semana · Todo a $40",
+ "hero.p":"Sp5der, Supreme, Essentials, Hellstar, Alo y Valley Dreams. Cada pieza a $40, aquí en DFW.",
+ "hero.s1":"cada pieza","hero.s2":"piezas disponibles","cta.shop":"Comprar",
+ "drops.k":"El drop de esta semana","drops.h":"Disponible<br>ahora","drops.p":"Ordenado por marca. Cada pieza a $40. Arrastra una foto para girarla.",
+ "br.k":"Lo que vendo","br.h":"Las marcas","br.p":"Las piezas que todos quieren, todas al mismo precio.",
+ "br.1":"Sudaderas y pants de telaraña.","br.2":"Sudaderas, pants y shorts.","br.3":"Sudaderas gráficas deslavadas.","br.4":"Medio cierre y pants.","br.5":"Sudaderas con cierre y pedrería, negras y blancas.","br.6":"Sudaderas con logo vertical.",
+ "rv.k":"Lo que dicen","rv.h":"Reseñas","rv.p":"Reseñas de ejemplo. Cambiar por reseñas reales antes de publicar.",
+ "rv.1":"“Me llegó mi sudadera Sp5der al día siguiente. Más barata que en cualquier página.”","rv.2":"“Súper fácil pedir. Ya compré dos veces.”","rv.3":"“Conseguí el medio cierre Alo en mi talla cuando estaba agotado en todos lados.”",
+ "fq.k":"Preguntas","fq.1q":"¿Cuánto cuesta todo?","fq.1a":"Cada pieza cuesta $40.",
+ "fq.2q":"¿Cómo recibo mi pedido?","fq.2a":"Recoger en DFW o envío. (Ayden debe confirmar.)",
+ "fq.3q":"¿Cómo pago?","fq.3a":"Tarjeta, Apple Pay o Cash App al pagar. (Ayden debe confirmar.)",
+ "fq.4q":"¿Qué tallas tienen?","fq.4a":"Elige tu talla en cada pieza antes de agregarla a tu bolsa.",
+ "fq.5q":"¿Puedo devolver algo?","fq.5a":"Política de devoluciones por agregar. (Ayden debe confirmar.)",
+ "ct.k":"¿Preguntas sobre un pedido?","ct.area":"Zona","ct.areav":"Dallas–Fort Worth",
  "ft.note":"Revendedor independiente. Sin afiliación con las marcas mencionadas."
 };
 const EN={};document.querySelectorAll('[data-i]').forEach(el=>EN[el.dataset.i]=el.innerHTML);
@@ -516,18 +485,17 @@ function setLang(l){
   LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=(l==='es'?ES:EN)[el.dataset.i];if(v!=null)el.innerHTML=v});
   document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  renderGrid();try{localStorage.setItem('ar-lang',l)}catch(e){}
+  renderGrid();renderBag();try{localStorage.setItem('ar-lang',l)}catch(e){}
 }
 document.getElementById('lang').onclick=()=>setLang(LANG==='en'?'es':'en');
 
-document.getElementById('sellForm').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
 
 /* hidden owner access: tap the logo 5 times within 2 seconds */
 (function(){let n=0,t;const logo=document.querySelector('.logo');
   logo.addEventListener('click',e=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);
     if(n>=5){e.preventDefault();n=0;location.href='control.html'}});})();
 
-renderGrid();
+renderGrid();renderBag();
 try{const s=localStorage.getItem('ar-lang');if(s==='es')setLang('es')}catch(e){}
 </script>
 <script src="js/gsap.min.js"></script>
