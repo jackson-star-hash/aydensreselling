@@ -635,7 +635,12 @@ function route(){const m=location.hash.match(/^#p\/(.+)$/);if(m)openPDP(decodeUR
 addEventListener('hashchange',route);
 renderGrid();renderBag();
 try{const s=localStorage.getItem('ar-lang');if(s==='es')setLang('es')}catch(e){}
-route();
+// a reload always starts on the hero: drop any product or section link and go to the top
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const NAV=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+if(location.hash&&(NAV==='reload'||!location.hash.startsWith('#p/')))history.replaceState(null,'',location.pathname+location.search);
+scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
+route(); // a shared product link still opens that product on a fresh visit
 </script>
 <script>
 // split hero letters and size the title to fill the screen width on any phone
