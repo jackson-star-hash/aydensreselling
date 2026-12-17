@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aydens Reselling · DFW streetwear, $40 a piece</title>
 <meta name="description" content="Aydens Reselling: Sp5der, Supreme, Chrome Hearts, Essentials, Hellstar, Alo and Valley Dreams in DFW. Every piece $40.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aydens Reselling">
+<meta property="og:title" content="Aydens Reselling · DFW streetwear, $40 a piece">
+<meta property="og:description" content="Sp5der, Supreme, Chrome Hearts, Essentials, Hellstar, Alo and Valley Dreams. Every piece $40.">
+<meta property="og:url" content="https://jackson-star-hash.github.io/aydensreselling/">
+<meta property="og:image" content="https://jackson-star-hash.github.io/aydensreselling/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jackson-star-hash.github.io/aydensreselling/og.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black,sans-serif' font-size='40' fill='%23fff'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,7 +204,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){.buy{padding:0 12px 12px}.sz{width:58px}.add{font-size:10px;letter-spacing:.06em}.bagbtn span{display:none}}
 
 /* mobile sticky bag */
-.dm-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none}
+.dm-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html.top .dm-bar{transform:translateY(calc(100% + 40px))}
 .dm-bar a{display:flex;justify-content:center;gap:10px;background:#fff;color:#000;padding:16px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #000}
 @media(max-width:760px){.dm-bar{display:block}}
 
@@ -549,11 +562,14 @@ function initSpin(el){
 }
 
 /* ---------- bag ---------- */
+{const t=()=>document.documentElement.classList.toggle('top',scrollY<innerHeight*.6&&!BAG.length);addEventListener('scroll',t,{passive:true});addEventListener('load',t);setTimeout(t,0);window._topBar=t}
 let BAG=[];try{BAG=JSON.parse(localStorage.getItem('ar-bag'))||[]}catch(e){}
 const ALL=BR.flatMap(b=>b.items.map(p=>({...p,key:b.id+'|'+p.img[0]})));
 document.getElementById('pieceCount').textContent=ALL.length;
 const saveBag=()=>{try{localStorage.setItem('ar-bag',JSON.stringify(BAG))}catch(e){}};
+if(!Array.isArray(BAG))BAG=[];{const n=BAG.length;BAG=BAG.filter(x=>x&&ALL.some(q=>q.key===x.k));if(BAG.length!==n)saveBag()} // drop pieces no longer listed
 function renderBag(){
+  window._topBar&&window._topBar();
   const t=T[LANG],n=BAG.length,tot='$'+n*PRICE;
   bagN.textContent=n;bagBarN.textContent=n;bagBarT.textContent=tot;bagTotal.textContent=tot;
   bagList.innerHTML=n?BAG.map((x,i)=>{const p=ALL.find(q=>q.key===x.k);if(!p)return'';
