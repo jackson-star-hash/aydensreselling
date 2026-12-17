@@ -267,6 +267,52 @@ html.pdp-on .dm-bar{display:none!important}
 
 .reveal{opacity:0;transform:translateY(30px)}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.reveal{opacity:1;transform:none}}
+
+/* pre-order */
+.pre{background:#fff;color:#000}
+.pre .sec-head p,.pre .kicker{color:#444}
+.po-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #000;border-bottom:1px solid #000;margin-bottom:40px}
+.po-stats div{padding:22px 18px;border-right:1px solid #ddd}.po-stats div:last-child{border-right:0}
+.po-stats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1;text-transform:uppercase}
+.po-stats small{color:#555;font-size:13px}
+.po-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.po-cat{border:1px solid #000}
+.po-cat-h{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #000;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.po-cat-h a{text-decoration:underline;text-underline-offset:3px}
+.po-cat-b{max-height:640px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.po-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1px;background:#e5e5e5}
+.po-thumbs button{position:relative;background:#fff;aspect-ratio:1/1;padding:0;border:0;cursor:pointer;overflow:hidden}
+.po-thumbs img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s}
+.po-thumbs button:hover img{transform:scale(1.05)}
+.po-thumbs button span{position:absolute;left:6px;top:6px;font-family:var(--mono);font-size:10px;background:#000;color:#fff;padding:3px 6px}
+.po-thumbs button.on{outline:3px solid #000;outline-offset:-3px;z-index:1}
+.po-pages img{width:100%;display:block;border-bottom:1px solid #e5e5e5}
+.po-pdf{width:100%;height:640px;border:0;display:block}
+.po-empty{padding:40px 20px;color:#555}
+.po-tip{padding:10px 16px;border-top:1px solid #000;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.po-form{border:1px solid #000;padding:24px;display:flex;flex-direction:column;gap:14px;position:sticky;top:90px}
+.po-form h3{font-family:var(--display);font-weight:400;font-size:36px;text-transform:uppercase;line-height:1}
+.po-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#444}
+.po-form input:not([type=radio]),.po-form select,.po-form textarea{font:inherit;font-family:var(--body,inherit);font-size:16px;letter-spacing:0;text-transform:none;color:#000;background:#fff;border:1px solid #bbb;padding:12px;border-radius:0;width:100%}
+.po-form input:focus,.po-form select:focus,.po-form textarea:focus{outline:2px solid #000;outline-offset:-1px;border-color:#000}
+.po-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.po-del{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.po-del label{flex-direction:row;align-items:center;gap:8px;border:1px solid #bbb;padding:12px;cursor:pointer;color:#000}
+.po-del label:has(input:checked){border-color:#000;background:#000;color:#fff}
+.po-del input{accent-color:#000}
+.po-sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #000;padding-top:14px}
+.po-sum b{font-family:var(--display);font-weight:400;font-size:40px}
+.po-form .btn{justify-content:center;background:#000;color:#fff;border-color:#000}
+.po-form .btn:hover{background:#fff;color:#000}
+.po-fine{font-size:11px;letter-spacing:.06em}
+.po-ok{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:40px 28px}
+.po-form{scroll-margin-top:84px}
+.po-del label:has(input:checked) input{accent-color:#fff}
+.po-ok b{font-family:var(--display);font-weight:400;font-size:44px;text-transform:uppercase;line-height:1}
+.po-ok button{align-self:flex-start;background:none;border:0;border-bottom:1px solid #000;padding:4px 0;cursor:pointer;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.po-form{position:sticky}.po-form .po-ok[hidden]{display:none}
+@media(max-width:900px){.po-grid{grid-template-columns:1fr}.po-form{position:relative;top:0}.po-cat-b{max-height:460px}.po-pdf{height:460px}}
+@media(max-width:600px){.po-stats{grid-template-columns:1fr 1fr 1fr}.po-stats div{padding:16px 10px}.po-stats small{font-size:11px;display:block;line-height:1.3}.po-thumbs{grid-template-columns:repeat(3,1fr)}.po-form{padding:18px}}
 </style>
 </head>
 <body>
@@ -283,6 +329,7 @@ html.pdp-on .dm-bar{display:none!important}
     <a href="#top" class="logo" aria-label="Aydens Reselling home">AYDENS<span>RESELLING · DFW</span></a>
     <ul>
       <li><a href="#drops" data-i="nav.shop">Shop</a></li>
+      <li><a href="#preorder" data-i="nav.pre">Pre-order</a></li>
       <li><a href="#brands" data-i="nav.brands">Brands</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact" data-i="nav.contact">Contact</a></li>
@@ -335,6 +382,48 @@ html.pdp-on .dm-bar{display:none!important}
     </div>
   </section>
 
+  <!-- PRE-ORDER -->
+  <section id="preorder" class="pre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker mono" data-i="po.k">Not in stock? Pre-order it</span><h2 data-i="po.h">Pre-order<br>anything</h2></div>
+        <p data-i="po.p">Pick any piece from the full catalog below, even if it's not in stock. Pre-orders are 20% off and arrive in 2–3 weeks.</p>
+      </div>
+      <div class="po-stats reveal">
+        <div><b id="poPrice">$32</b><small data-i="po.s1">per piece, 20% off</small></div>
+        <div><b data-i="po.s2v">2–3 wks</b><small data-i="po.s2">until it arrives</small></div>
+        <div><b data-i="po.s3v">Any piece</b><small data-i="po.s3">from the full catalog</small></div>
+      </div>
+      <div class="po-grid">
+        <div class="po-cat reveal">
+          <div class="po-cat-h"><span class="mono" id="poCatName" data-i="po.cat">Full catalog</span><a class="mono" id="poCatOpen" href="#" target="_blank" rel="noopener" hidden data-i="po.open">Open full file ↗</a></div>
+          <div id="poCat" class="po-cat-b"></div>
+          <p class="mono mute po-tip" data-i="po.tip">Tap a piece to pre-order it.</p>
+        </div>
+        <form class="po-form reveal" id="poForm" autocomplete="on">
+          <h3 data-i="po.fh">Place a pre-order</h3>
+          <label><span data-i="po.item">Piece (name or catalog #)</span><input name="item" id="poItem" required placeholder="e.g. #12 or Sp5der Web Hoodie, pink"></label>
+          <div class="po-row">
+            <label><span data-i="po.size">Size</span><select name="size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+            <label><span data-i="po.qty">Qty</span><select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          </div>
+          <label><span data-i="po.name">Your name</span><input name="name" required autocomplete="name"></label>
+          <label><span data-i="po.contact">Phone or Instagram</span><input name="contact" required placeholder="(214) 555-0123 or @you"></label>
+          <div class="po-del" role="radiogroup" aria-label="Delivery">
+            <label><input type="radio" name="del" value="pickup" checked><span data-i="po.pick">DFW pickup</span></label>
+            <label><input type="radio" name="del" value="ship"><span data-i="po.ship">Ship to me</span></label>
+          </div>
+          <label id="poAddrL" hidden><span data-i="po.addr">Shipping address</span><textarea name="addr" rows="2" autocomplete="street-address"></textarea></label>
+          <label><span data-i="po.notes">Notes (optional)</span><input name="notes" placeholder="Colorway, fit, anything else"></label>
+          <div class="po-sum"><span data-i="po.total">Total</span><b id="poTotal">$32</b></div>
+          <button class="btn solid" type="submit"><span data-i="po.send">Send pre-order</span> <span class="arr">→</span></button>
+          <p class="mono mute po-fine" data-i="po.fine">Arrives in 2–3 weeks. Ayden confirms every pre-order before it's placed.</p>
+          <div class="po-ok" id="poOk" hidden><b data-i="po.okh">Pre-order sent ✓</b><p data-i="po.okp">Ayden will reach out to confirm. Your piece arrives in 2–3 weeks.</p><button type="button" class="mono" id="poAgain" data-i="po.again">Pre-order another piece</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- BRANDS -->
   <section id="brands" style="padding-bottom:0">
     <div class="wrap sec-head reveal">
@@ -375,10 +464,11 @@ html.pdp-on .dm-bar{display:none!important}
     <div class="wrap">
       <div class="sec-head reveal"><div><span class="kicker mono" data-i="fq.k">Questions</span><h2>FAQ</h2></div></div>
       <div class="faq">
-        <details><summary><span data-i="fq.1q">How much is everything?</span><i>+</i></summary><p data-i="fq.1a">Every piece is $40.</p></details>
+        <details><summary><span data-i="fq.1q">How much is everything?</span><i>+</i></summary><p data-i="fq.1a">Every in-stock piece is $40. Pre-orders are 20% off, $32.</p></details>
         <details><summary><span data-i="fq.2q">How do I get my order?</span><i>+</i></summary><p data-i="fq.2a" class="ph">Local pickup in DFW or shipping. (Ayden to confirm.)</p></details>
         <details><summary><span data-i="fq.3q">How do I pay?</span><i>+</i></summary><p data-i="fq.3a" class="ph">Card, Apple Pay or Cash App at checkout. (Ayden to confirm.)</p></details>
         <details><summary><span data-i="fq.4q">What sizes do you have?</span><i>+</i></summary><p data-i="fq.4a">Pick your size on each piece before adding it to your bag.</p></details>
+        <details><summary><span data-i="fq.6q">How do pre-orders work?</span><i>+</i></summary><p data-i="fq.6a">Pick any piece from the full catalog, even if it's not in stock. Pre-orders are 20% off ($32) and arrive in 2–3 weeks.</p></details>
         <details><summary><span data-i="fq.5q">Can I return something?</span><i>+</i></summary><p data-i="fq.5a" class="ph">Return policy to be added. (Ayden to confirm.)</p></details>
       </div>
     </div>
@@ -587,6 +677,50 @@ document.getElementById('shop').addEventListener('click',e=>{const b=e.target.cl
   b.textContent=T[LANG].added+' ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=T[LANG].add;b.classList.remove('ok')},1400);
   bagBtn.classList.remove('bump');void bagBtn.offsetWidth;bagBtn.classList.add('bump')});
 
+
+/* ---------- pre-order ---------- */
+const PRE=Math.round(PRICE*.8);
+const IDB={open(){return new Promise((ok,no)=>{if(!('indexedDB' in window))return no();const r=indexedDB.open('aydens',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  async get(k){const db=await this.open();return new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}};
+let poCatalog=null;
+async function loadCatalog(){
+  try{poCatalog=await IDB.get('catalog')}catch(e){poCatalog=null}
+  renderCatalog();
+}
+function renderCatalog(){
+  const box=document.getElementById('poCat'),open=document.getElementById('poCatOpen'),name=document.getElementById('poCatName'),tip=document.querySelector('.po-tip');
+  const es=LANG==='es';
+  if(poCatalog&&poCatalog.files&&poCatalog.files.length){
+    const fs=poCatalog.files.map(f=>({...f,url:f.url||(f.url=URL.createObjectURL(f.blob))}));
+    poCatalog.files=fs;name.textContent=poCatalog.name||(es?'Catálogo completo':'Full catalog');
+    const pdf=fs.find(f=>/pdf/.test(f.type));
+    if(pdf){box.innerHTML=`<iframe class="po-pdf" src="${pdf.url}" title="Catalog"></iframe>`;open.href=pdf.url;open.hidden=false;tip.textContent=es?'Escribe el nombre o # de la pieza en el formulario.':'Type the piece name or # from the catalog in the form.';return}
+    open.hidden=true;
+    if(fs.length<=3){box.innerHTML=`<div class="po-pages">${fs.map(f=>`<img src="${f.url}" alt="">`).join('')}</div>`;tip.textContent=es?'Escribe el nombre o # de la pieza en el formulario.':'Type the piece name or # from the catalog in the form.';return}
+    box.innerHTML=`<div class="po-thumbs">${fs.map((f,i)=>`<button type="button" data-pick="#${i+1}"><img src="${f.url}" alt="" loading="lazy"><span>#${i+1}</span></button>`).join('')}</div>`;
+  }else{
+    name.textContent=es?'Catálogo de muestra':'Sample catalog';open.hidden=true;
+    box.innerHTML=`<div class="po-thumbs">${ALL.map((p,i)=>`<button type="button" data-pick="#${i+1} ${p.n} (${p.c[LANG]})"><img src="img/${p.img[0]}.jpg" alt="${p.n}" loading="lazy"><span>#${i+1}</span></button>`).join('')}</div>`;
+  }
+  tip.textContent=es?'Toca una pieza para pre-ordenarla.':'Tap a piece to pre-order it.';
+}
+document.getElementById('poCat').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;
+  document.querySelectorAll('.po-thumbs button.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const it=document.getElementById('poItem');it.value=b.dataset.pick;
+  if(matchMedia('(max-width:900px)').matches)document.getElementById('poForm').scrollIntoView({behavior:'smooth',block:'start'});else it.focus({preventScroll:true})});
+const poForm=document.getElementById('poForm');
+const poTot=()=>{document.getElementById('poTotal').textContent='$'+PRE*(+poForm.qty.value||1)};
+poForm.addEventListener('change',e=>{if(e.target.name==='del')document.getElementById('poAddrL').hidden=poForm.del.value!=='ship';poTot()});
+poForm.addEventListener('submit',e=>{e.preventDefault();
+  if(poForm.del.value==='ship'&&!poForm.addr.value.trim()){poForm.addr.focus();return}
+  const f=Object.fromEntries(new FormData(poForm));
+  const o={id:Date.now().toString(36),date:new Date().toISOString(),item:f.item.trim(),size:f.size,qty:+f.qty,name:f.name.trim(),contact:f.contact.trim(),del:f.del,addr:(f.addr||'').trim(),notes:(f.notes||'').trim(),price:PRE,status:'new'};
+  let L=[];try{L=JSON.parse(localStorage.getItem('ar-preorders'))||[]}catch(_){}
+  L.unshift(o);try{localStorage.setItem('ar-preorders',JSON.stringify(L))}catch(_){}
+  document.getElementById('poOk').hidden=false;poForm.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('poAgain').onclick=()=>{poForm.reset();document.getElementById('poAddrL').hidden=true;poTot();document.getElementById('poOk').hidden=true;document.querySelectorAll('.po-thumbs button.on').forEach(x=>x.classList.remove('on'))};
+document.getElementById('poPrice').textContent='$'+PRE;poTot();
+loadCatalog();
 /* ---------- EN / ES ---------- */
 const ES={
  "nav.shop":"Tienda","nav.brands":"Marcas","nav.contact":"Contacto","bag.t":"Bolsa","bag.view":"Ver bolsa","bag.h":"Tu bolsa","bag.total":"Total","bag.co":"Pagar","bag.note":"Demo: el pago se conecta al lanzar.","ct.price":"Precio","ct.pricev":"$40 cada pieza","ct.drop":"Drops","ct.dropv":"Piezas nuevas cada semana",
@@ -598,12 +732,12 @@ const ES={
  "br.1":"Sudaderas y pants de telaraña.","br.2":"Sudaderas, pants y shorts.","br.3":"Sudaderas, cierres, manga larga y pants deslavados.","br.4":"Medio cierre y pants.","br.5":"Sudaderas con cierre y pedrería y pants deslavados.","br.6":"Sudaderas con logo vertical.","br.7":"Manga larga y pants con cruces.",
  "rv.k":"Lo que dicen","rv.h":"Reseñas","rv.p":"Reseñas de ejemplo. Cambiar por reseñas reales antes de publicar.",
  "rv.1":"“Me llegó mi sudadera Sp5der al día siguiente. Más barata que en cualquier página.”","rv.2":"“Súper fácil pedir. Ya compré dos veces.”","rv.3":"“Conseguí el medio cierre Alo en mi talla cuando estaba agotado en todos lados.”",
- "fq.k":"Preguntas","fq.1q":"¿Cuánto cuesta todo?","fq.1a":"Cada pieza cuesta $40.",
+ "fq.k":"Preguntas","fq.1q":"¿Cuánto cuesta todo?","fq.1a":"Cada pieza en stock cuesta $40. Las pre-órdenes tienen 20% de descuento: $32.",
  "fq.2q":"¿Cómo recibo mi pedido?","fq.2a":"Recoger en DFW o envío. (Ayden debe confirmar.)",
  "fq.3q":"¿Cómo pago?","fq.3a":"Tarjeta, Apple Pay o Cash App al pagar. (Ayden debe confirmar.)",
  "fq.4q":"¿Qué tallas tienen?","fq.4a":"Elige tu talla en cada pieza antes de agregarla a tu bolsa.",
- "fq.5q":"¿Puedo devolver algo?","fq.5a":"Política de devoluciones por agregar. (Ayden debe confirmar.)",
- "ct.k":"¿Preguntas sobre un pedido?","ct.text":"Texto","ct.area":"Zona","ct.areav":"Dallas–Fort Worth",
+ "fq.6q":"¿Cómo funcionan las pre-órdenes?","fq.6a":"Elige cualquier pieza del catálogo completo, aunque no esté en stock. Las pre-órdenes tienen 20% de descuento ($32) y llegan en 2–3 semanas.","fq.5q":"¿Puedo devolver algo?","fq.5a":"Política de devoluciones por agregar. (Ayden debe confirmar.)",
+ "ct.k":"¿Preguntas sobre un pedido?","nav.pre":"Pre-orden","po.k":"¿No está en stock? Pre-ordénalo","po.h":"Pre-ordena<br>lo que sea","po.p":"Elige cualquier pieza del catálogo completo, aunque no esté en stock. Las pre-órdenes tienen 20% de descuento y llegan en 2–3 semanas.","po.s1":"por pieza, 20% menos","po.s2v":"2–3 sem","po.s2":"hasta que llega","po.s3v":"Lo que sea","po.s3":"del catálogo completo","po.cat":"Catálogo completo","po.open":"Abrir archivo ↗","po.tip":"Toca una pieza para pre-ordenarla.","po.fh":"Haz una pre-orden","po.item":"Pieza (nombre o # del catálogo)","po.size":"Talla","po.qty":"Cant.","po.name":"Tu nombre","po.contact":"Teléfono o Instagram","po.pick":"Recoger en DFW","po.ship":"Envío","po.addr":"Dirección de envío","po.notes":"Notas (opcional)","po.total":"Total","po.send":"Enviar pre-orden","po.fine":"Llega en 2–3 semanas. Ayden confirma cada pre-orden antes de pedirla.","po.okh":"Pre-orden enviada ✓","po.okp":"Ayden te contactará para confirmar. Tu pieza llega en 2–3 semanas.","po.again":"Pre-ordenar otra pieza","ct.text":"Texto","ct.area":"Zona","ct.areav":"Dallas–Fort Worth",
  "ft.note":"Revendedor independiente. Sin afiliación con las marcas mencionadas."
 };
 const EN={};document.querySelectorAll('[data-i]').forEach(el=>EN[el.dataset.i]=el.innerHTML);
@@ -611,7 +745,7 @@ function setLang(l){
   LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=(l==='es'?ES:EN)[el.dataset.i];if(v!=null)el.innerHTML=v});
   document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  renderGrid();renderBag();if(pdpKey)renderPDP();try{localStorage.setItem('ar-lang',l)}catch(e){}
+  renderGrid();renderBag();if(pdpKey)renderPDP();if(typeof renderCatalog==='function')renderCatalog();try{localStorage.setItem('ar-lang',l)}catch(e){}
 }
 document.getElementById('lang').onclick=()=>setLang(LANG==='en'?'es':'en');
 

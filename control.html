@@ -132,6 +132,36 @@ tr:hover td{background:#0f0f0f}
 .view{display:none;padding-bottom:80px}.view.on{display:block}
 .empty{color:var(--mute);padding:14px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* pre-orders */
+.tabn{display:inline-block;min-width:18px;margin-left:6px;padding:1px 5px;border-radius:9px;background:#fff;color:#000;font-size:10px}
+.tab.on .tabn{background:#000;color:#fff}.tabn:empty{display:none}
+.hint-s{font-size:14px;margin:-6px 0 14px}
+.pre-list{display:grid;gap:10px}
+.po{border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px}
+.po.new{border-color:#fff}
+.po h3{font-size:17px;font-weight:700;line-height:1.25}
+.po .meta{font-size:13px;color:var(--mute);line-height:1.5}
+.po .meta b{color:#fff;font-weight:600}
+.po .amt{font-family:var(--display);font-size:30px;line-height:1;text-align:right}
+.po .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.po select{background:#000;color:#fff;border:1px solid #3a3a3a;min-height:32px;padding:0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.po .x{margin-left:auto;color:var(--mute);font-size:18px;padding:4px 8px}
+.st{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid #fff;white-space:nowrap}
+.st.new{background:#fff;color:#000}
+.form.sup{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form .full{grid-column:1/-1}
+.form textarea{font-family:var(--mono);font-size:13px;line-height:1.5;color:#fff;background:#000;border:1px solid #3a3a3a;padding:10px;border-radius:0;width:100%;resize:vertical;text-transform:none;letter-spacing:0}
+.form .opt{text-transform:none;letter-spacing:0}
+.tags{margin:10px 0 12px;line-height:1.6;text-transform:none;letter-spacing:.02em}
+.drop{display:grid;place-items:center;gap:6px;text-align:center;border:1px dashed #555;padding:34px 16px;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:#fff;background:#111}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.cat-info{margin-top:14px;display:grid;gap:10px}
+.cat-info .row{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);padding:10px 12px;font-size:14px}
+.cat-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}
+.cat-thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+@media(max-width:700px){.form.sup{grid-template-columns:minmax(0,1fr)}.form.sup .wide{grid-column:auto}.po .amt{font-size:24px}}
 </style>
 </head>
 <body>
@@ -154,6 +184,7 @@ tr:hover td{background:#0f0f0f}
       <button class="tab" data-v="sales">Sales</button>
       <button class="tab" data-v="stock">Inventory</button>
       <button class="tab" data-v="meet">Meetups</button>
+      <button class="tab" data-v="pre">Pre-orders <b class="tabn" id="preN"></b></button>
     </nav>
     <div class="top-r"><button class="btn sm" id="lockBtn">Lock</button></div>
   </div>
@@ -275,6 +306,38 @@ tr:hover td{background:#0f0f0f}
     <div class="panel" style="margin-top:18px">
       <h2>Upcoming</h2>
       <ul class="list" id="meetList"></ul>
+    </div>
+  </section>
+
+  <!-- PRE-ORDERS -->
+  <section class="view" id="v-pre">
+    <div class="head"><div><span class="mono mute">20% off · arrives in 2–3 weeks</span><h1>Pre-orders</h1></div>
+      <button class="btn solid" id="copyAll">Copy all new for supplier</button></div>
+    <div class="kpis" id="preKpis" style="margin-bottom:18px"></div>
+    <div class="panel">
+      <h2>Orders <small class="mono mute">newest first</small></h2>
+      <p class="mute hint-s">Tap <b>Copy for supplier</b>, paste it to your supplier, done. The order is marked as sent automatically.</p>
+      <div id="preList" class="pre-list"></div>
+    </div>
+    <div class="cols even" style="margin-top:18px">
+      <div class="panel">
+        <h2>Supplier message <small class="mono mute">saved on this device</small></h2>
+        <form class="form sup" id="supForm" onsubmit="return false">
+          <label>Supplier name<input id="supName" placeholder="e.g. Kevin"></label>
+          <label>Supplier phone <span class="opt">(optional)</span><input id="supPhone" type="tel" placeholder="for the Text button"></label>
+          <label class="wide">Ship pickup orders to (your address)<input id="supAddr" placeholder="Your name, street, city, ZIP"></label>
+          <label class="full">Message template<textarea id="supTpl" rows="9"></textarea></label>
+        </form>
+        <p class="mono mute tags">Fill-ins: {supplier} {order} {item} {size} {qty} {name} {contact} {shipto} {notes} {date}</p>
+        <button class="btn sm" id="supReset" type="button">Reset template</button>
+      </div>
+      <div class="panel">
+        <h2>Pre-order catalog <small class="mono mute">shows on the site</small></h2>
+        <p class="mute hint-s">Upload the full list of what you can get: one big PDF, or a stack of photos. Customers pick from it on the Pre-order section.</p>
+        <label class="drop" id="catDrop"><input type="file" id="catFile" accept="application/pdf,image/*" multiple><b>Drop the catalog file here</b><span class="mono mute">or tap to choose · PDF or photos · big files OK</span></label>
+        <div id="catInfo" class="cat-info"></div>
+        <p class="mono mute tags">Demo: the file is saved on this device. At launch it uploads to the site for every visitor.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -519,6 +582,102 @@ const iName=document.getElementById('iName'),iBrand=document.getElementById('iBr
 const mBuyer=document.getElementById('mBuyer'),mItem=document.getElementById('mItem'),mSpot=document.getElementById('mSpot'),mDate=document.getElementById('mDate'),mTime=document.getElementById('mTime');
 
 renderAll();
+
+/* ---------- pre-orders ---------- */
+const PRE_KEY='ar-preorders',SUP_KEY='ar-supplier';
+const PRE_TPL=`Hey {supplier}, new order:
+
+Order: {order}
+Item: {item}
+Size: {size} · Qty: {qty}
+Ship to: {shipto}
+Customer: {name} · {contact}
+Notes: {notes}
+
+Thanks!`;
+const STATUS={new:'New',sent:'Sent to supplier',arrived:'Arrived',done:'Delivered'};
+function loadPre(){let L=null;try{L=JSON.parse(localStorage.getItem(PRE_KEY))}catch(e){}
+  if(!Array.isArray(L)){ // first visit: sample pre-orders for the demo
+    const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.toISOString()};
+    L=[{id:'k3x9a',date:d(0),item:'Sp5der Web Hoodie (Pink)',size:'L',qty:1,name:'Jaylen M.',contact:'@jaylen.fits',del:'ship',addr:'4521 Preston Rd, Frisco TX 75034',notes:'',price:32,status:'new'},
+       {id:'k3w2q',date:d(1),item:'#14 Hellstar Hoodie (Washed grey)',size:'M',qty:2,name:'Ava R.',contact:'(469) 555-0182',del:'pickup',addr:'',notes:'One for her brother',price:32,status:'new'},
+       {id:'k3t7c',date:d(4),item:'Chrome Hearts Horseshoe Hoodie (Black)',size:'XL',qty:1,name:'Trey B.',contact:'@treyb',del:'pickup',addr:'',notes:'',price:32,status:'sent'},
+       {id:'k3p1z',date:d(16),item:'Essentials Hoodie (Dark oatmeal)',size:'S',qty:1,name:'Liv M.',contact:'@liv.mae',del:'ship',addr:'2201 Coit Rd, Plano TX 75075',notes:'Gift',price:32,status:'arrived'}];
+    savePre(L)}
+  return L}
+const savePre=L=>{try{localStorage.setItem(PRE_KEY,JSON.stringify(L))}catch(e){}};
+const loadSup=()=>{let o={};try{o=JSON.parse(localStorage.getItem(SUP_KEY))||{}}catch(e){}return {name:'',phone:'',addr:'',tpl:PRE_TPL,...o}};
+let PRE=loadPre(),SUP=loadSup();
+const fmtD=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function supMsg(o){
+  const ship=o.del==='ship'?`${o.name}, ${o.addr}`:(SUP.addr?SUP.addr+' (pickup order)':'Me (pickup order)');
+  const v={supplier:SUP.name||'',order:'#'+o.id.toUpperCase(),item:o.item,size:o.size,qty:o.qty,name:o.name,contact:o.contact,shipto:ship,notes:o.notes||'None',date:fmtD(o.date)};
+  return (SUP.tpl||PRE_TPL).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).replace(/Hey ,/,'Hey,');
+}
+const custMsg=o=>`Hey ${o.name.split(' ')[0]}! Your pre-order is confirmed: ${o.item}, size ${o.size}${o.qty>1?' x'+o.qty:''}. Total $${o.price*o.qty}. It arrives in 2–3 weeks${o.del==='ship'?' and ships to '+o.addr:', and I\'ll text you for pickup'}. – Ayden`;
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+function renderPre(){
+  PRE=loadPre();
+  const n=PRE.filter(o=>o.status==='new').length,rev=PRE.reduce((a,o)=>a+o.price*o.qty,0),open=PRE.filter(o=>o.status==='sent').length;
+  document.getElementById('preN').textContent=n||'';
+  document.getElementById('copyAll').textContent=n?`Copy all ${n} new for supplier`:'No new orders to copy';document.getElementById('copyAll').disabled=!n;
+  document.getElementById('preKpis').innerHTML=`
+    <div class="kpi"><span class="mono mute">New</span><b>${n}</b><span class="d">Not sent to supplier yet</span></div>
+    <div class="kpi"><span class="mono mute">On the way</span><b>${open}</b><span class="d">Sent, arriving in 2–3 weeks</span></div>
+    <div class="kpi"><span class="mono mute">Pre-order sales</span><b>${$(rev)}</b><span class="d">${PRE.reduce((a,o)=>a+o.qty,0)} pieces at $32</span></div>
+    <div class="kpi"><span class="mono mute">Total orders</span><b>${PRE.length}</b><span class="d">From the Pre-order section</span></div>`;
+  document.getElementById('preList').innerHTML=PRE.length?PRE.map(o=>`
+    <div class="po ${o.status}">
+      <div><span class="st ${o.status}">${STATUS[o.status]||o.status}</span> <span class="mono mute">${fmtD(o.date)} · #${esc(o.id.toUpperCase())}</span>
+        <h3 style="margin-top:8px">${esc(o.item)}</h3>
+        <div class="meta">Size <b>${esc(o.size)}</b> · Qty <b>${o.qty}</b><br><b>${esc(o.name)}</b> · ${esc(o.contact)}<br>${o.del==='ship'?'Ship to '+esc(o.addr):'DFW pickup'}${o.notes?'<br>Note: '+esc(o.notes):''}</div></div>
+      <div class="amt">${$(o.price*o.qty)}</div>
+      <div class="acts">
+        <button class="btn ${o.status==='new'?'solid':''} sm" data-sup="${o.id}">Copy for supplier</button>
+        ${SUP.phone?`<a class="btn sm" href="sms:${esc(SUP.phone.replace(/[^\d+]/g,''))}&body=${encodeURIComponent(supMsg(o))}" data-text="${o.id}">Text supplier</a>`:''}
+        <button class="btn sm" data-cust="${o.id}">Copy text to customer</button>
+        <select data-st="${o.id}" aria-label="Status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select>
+        <button class="x" data-delpre="${o.id}" aria-label="Delete pre-order">×</button>
+      </div>
+    </div>`).join(''):'<p class="mute">No pre-orders yet. They show up here when someone uses the Pre-order section.</p>';
+}
+const setSt=(ids,st)=>{PRE=loadPre();PRE.forEach(o=>{if(ids.includes(o.id))o.status=st});savePre(PRE);renderPre()};
+document.getElementById('preList').addEventListener('click',async e=>{const t=e.target.closest('[data-sup],[data-cust],[data-delpre],[data-text]');if(!t)return;const ds=t.dataset;
+  if(ds.sup){const o=PRE.find(x=>x.id===ds.sup);if(await copy(supMsg(o))){if(o.status==='new')setSt([o.id],'sent');toast('Copied. Paste it to your supplier')}else toast('Copy failed')}
+  if(ds.text){const o=PRE.find(x=>x.id===ds.text);if(o.status==='new')setTimeout(()=>setSt([o.id],'sent'),300)}
+  if(ds.cust){const o=PRE.find(x=>x.id===ds.cust);toast(await copy(custMsg(o))?'Customer text copied':'Copy failed')}
+  if(ds.delpre){PRE=PRE.filter(x=>x.id!==ds.delpre);savePre(PRE);renderPre();toast('Pre-order removed')}});
+document.getElementById('preList').addEventListener('change',e=>{const s=e.target.closest('[data-st]');if(s)setSt([s.dataset.st],s.value)});
+document.getElementById('copyAll').onclick=async()=>{const L=loadPre().filter(o=>o.status==='new');if(!L.length)return;
+  const txt=L.length===1?supMsg(L[0]):`${SUP.name?'Hey '+SUP.name+', ':''}${L.length} new orders:\n\n`+L.map((o,i)=>supMsg(o).replace(/^Hey[^\n]*\n\n/,'').replace(/\n\nThanks!\s*$/,'').replace(/^/,`${i+1}) `)).join('\n\n— — —\n\n')+'\n\nThanks!';
+  if(await copy(txt)){setSt(L.map(o=>o.id),'sent');toast(`Copied ${L.length} order${L.length>1?'s':''}. Paste it to your supplier`)}else toast('Copy failed')};
+// supplier settings
+const supF={name:'supName',phone:'supPhone',addr:'supAddr',tpl:'supTpl'};
+Object.entries(supF).forEach(([k,id])=>{const el=document.getElementById(id);el.value=SUP[k]||'';el.addEventListener('input',()=>{SUP[k]=el.value;try{localStorage.setItem(SUP_KEY,JSON.stringify(SUP))}catch(e){}clearTimeout(renderPre.t);renderPre.t=setTimeout(renderPre,400)})});
+document.getElementById('supReset').onclick=()=>{SUP.tpl=PRE_TPL;document.getElementById('supTpl').value=PRE_TPL;try{localStorage.setItem(SUP_KEY,JSON.stringify(SUP))}catch(e){}toast('Template reset')};
+// catalog upload (IndexedDB, shared with the site)
+const IDB={open(){return new Promise((ok,no)=>{const r=indexedDB.open('aydens',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  async get(k){const db=await this.open();return new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})},
+  async set(k,v){const db=await this.open();return new Promise((ok,no)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})},
+  async del(k){const db=await this.open();return new Promise(ok=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=ok})}};
+const mb=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+async function renderCat(){const box=document.getElementById('catInfo');let c=null;try{c=await IDB.get('catalog')}catch(e){}
+  if(!c||!c.files||!c.files.length){box.innerHTML='<p class="mute">No catalog uploaded yet. The site shows a sample catalog made from your in-stock pieces until you add one.</p>';return}
+  const total=c.files.reduce((a,f)=>a+f.size,0),imgs=c.files.filter(f=>/^image/.test(f.type));
+  box.innerHTML=`<div class="row"><div><b>${esc(c.name)}</b><br><span class="mono mute">${c.files.length} file${c.files.length>1?'s':''} · ${mb(total)} · updated ${fmtD(c.updated)}</span></div><div style="display:flex;gap:6px"><a class="btn sm" href="index.html#preorder" target="_blank">View on site</a><button class="btn sm" id="catDel">Remove</button></div></div>`+
+    (imgs.length?`<div class="cat-thumbs">${imgs.slice(0,24).map(f=>`<img src="${URL.createObjectURL(f.blob)}" alt="">`).join('')}</div>`:'');
+  document.getElementById('catDel').onclick=async()=>{await IDB.del('catalog');renderCat();toast('Catalog removed')}}
+async function saveCat(list){const files=[...list].filter(f=>/pdf|^image\//.test(f.type));if(!files.length){toast('Use a PDF or photos');return}
+  files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  try{await IDB.set('catalog',{name:files.length===1?files[0].name:files.length+' photos',updated:new Date().toISOString(),files:files.map(f=>({name:f.name,type:f.type,size:f.size,blob:f}))});toast('Catalog uploaded');renderCat()}catch(e){toast('Upload failed: '+(e&&e.name||'error'))}}
+document.getElementById('catFile').onchange=e=>{saveCat(e.target.files);e.target.value=''};
+const drop=document.getElementById('catDrop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>saveCat(e.dataTransfer.files));
+addEventListener('storage',e=>{if(e.key===PRE_KEY)renderPre()});
+addEventListener('focus',renderPre);
+renderPre();renderCat();
 }
 </script>
 </body>
