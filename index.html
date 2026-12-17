@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aydens Reselling · DFW streetwear, $40 a piece</title>
-<meta name="description" content="Aydens Reselling: Sp5der, Supreme, Essentials, Hellstar, Alo and Valley Dreams in DFW. Every piece $40.">
+<meta name="claude:search" content="A black and white mock-up online store for a small streetwear resale shop in Dallas-Fort Worth. Visitors browse $40 pieces sorted by brand, drag photos to spin them 360 degrees like a sneaker marketplace, and add them to a bag. Bold condensed type, outlined lettering and a scrolling brand marquee.">
+<meta name="description" content="Aydens Reselling: Sp5der, Supreme, Chrome Hearts, Essentials, Hellstar, Alo and Valley Dreams in DFW. Every piece $40.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black,sans-serif' font-size='40' fill='%23fff'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,17 +112,17 @@ section{padding:clamp(80px,11vw,160px) 0;border-bottom:1px solid var(--line)}
 .card .dm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff;padding:8px 10px;white-space:nowrap;transition:.2s}
 .card .dm:hover{background:#fff;color:#000}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .info{flex-direction:column;padding:12px}.jump{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .info{flex-direction:column;padding:12px}.jump{overflow-x:auto;flex-wrap:nowrap;padding:0 var(--pad) 4px;margin-inline:calc(-1*var(--pad));scrollbar-width:none;-webkit-overflow-scrolling:touch}.jump::-webkit-scrollbar{display:none}}
 .drops-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap;color:var(--soft)}
 
 /* brands */
-.brands{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.brands{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line)}
 .brand{padding:34px 22px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
 .brand:hover{background:#fff;color:#000}
 .brand:hover .mute{color:#444}
 .brand b{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,54px);text-transform:uppercase;line-height:.95}
 .brand .mute{color:var(--mute);font-size:15px}
-@media(max-width:1000px){.brands{grid-template-columns:repeat(2,1fr)}.brand{min-height:220px}}
+@media(max-width:1200px){.brands{grid-template-columns:repeat(2,1fr)}.brand{min-height:220px}.brand:last-child{grid-column:1/-1}}
 
 /* light section */
 .light{background:#fff;color:#000}
@@ -156,7 +157,8 @@ details p{padding:0 0 26px;color:var(--soft);max-width:65ch}
 .contact{text-align:left}
 .big-link{display:block;font-family:var(--display);text-transform:uppercase;font-size:clamp(64px,14vw,240px);line-height:.85;border-bottom:1px solid var(--line);padding:10px 0 18px;transition:padding .35s,color .35s}
 .big-link:hover{padding-left:24px}
-.big-link small{font-family:var(--mono);font-size:12px;letter-spacing:.14em;display:block;color:var(--mute)}
+.big-link small{font-family:var(--mono);font-size:12px;letter-spacing:.14em;display:block;color:var(--mute);line-height:1.4;margin-bottom:10px}
+@media(max-width:600px){.big-link{font-size:11.5vw;white-space:nowrap}}
 .info-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
 .info-row div small{color:var(--mute);display:block;margin-bottom:6px}
 @media(max-width:860px){.info-row{grid-template-columns:1fr 1fr}}
@@ -290,10 +292,10 @@ html.pdp-on .dm-bar{display:none!important}
     <div class="wrap">
       <h1 id="heroTitle"><span class="line">Aydens</span><br><span class="line o">Reselling</span></h1>
       <div class="hero-foot">
-        <p data-i="hero.p">Sp5der, Supreme, Essentials, Hellstar, Alo and Valley Dreams. Every piece is $40, right here in DFW.</p>
+        <p data-i="hero.p">Sp5der, Supreme, Chrome Hearts, Essentials, Hellstar, Alo and Valley Dreams. Every piece is $40, right here in DFW.</p>
         <div class="stat-row">
           <div class="stat"><b>$40</b><small data-i="hero.s1">every piece</small></div>
-          <div class="stat"><b id="pieceCount">21</b><small data-i="hero.s2">pieces in stock</small></div>
+          <div class="stat"><b id="pieceCount">28</b><small data-i="hero.s2">pieces in stock</small></div>
         </div>
         <div class="ctas">
           <a class="btn solid" href="#drops"><span data-i="cta.shop">Shop now</span> <span class="arr">→</span></a>
@@ -304,8 +306,8 @@ html.pdp-on .dm-bar{display:none!important}
 
   <div class="marquee" aria-hidden="true">
     <div class="track">
-      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i></span>
-      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i></span>
+      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Chrome Hearts<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Chrome Hearts<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i></span>
+      <span>Sp5der<i>✦</i>Supreme<i>✦</i>Chrome Hearts<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i>Sp5der<i>✦</i>Supreme<i>✦</i>Chrome Hearts<i>✦</i>Essentials<i>✦</i>Hellstar<i>✦</i>Alo<i>✦</i>Valley Dreams<i>✦</i></span>
     </div>
   </div>
 
@@ -330,10 +332,11 @@ html.pdp-on .dm-bar{display:none!important}
     <div class="brands">
       <div class="brand reveal"><span class="mono">01</span><div><b>Sp5der</b><p class="mute" data-i="br.1">Web hoodies and sweatpants.</p></div></div>
       <div class="brand reveal"><span class="mono">02</span><div><b>Supreme</b><p class="mute" data-i="br.6">Vertical logo hoodies.</p></div></div>
-      <div class="brand reveal"><span class="mono">03</span><div><b>Essentials</b><p class="mute" data-i="br.2">Hoodies, sweatpants and shorts.</p></div></div>
-      <div class="brand reveal"><span class="mono">04</span><div><b>Hellstar</b><p class="mute" data-i="br.3">Washed graphic hoodies.</p></div></div>
-      <div class="brand reveal"><span class="mono">05</span><div><b>Alo</b><p class="mute" data-i="br.4">Quarter-zips and sweatpants.</p></div></div>
-      <div class="brand reveal"><span class="mono">06</span><div><b>Valley Dreams</b><p class="mute" data-i="br.5">Rhinestone zip hoodies, black and white.</p></div></div>
+      <div class="brand reveal"><span class="mono">03</span><div><b>Chrome Hearts</b><p class="mute" data-i="br.7">Cross print long sleeves and sweatpants.</p></div></div>
+      <div class="brand reveal"><span class="mono">04</span><div><b>Essentials</b><p class="mute" data-i="br.2">Hoodies, sweatpants and shorts.</p></div></div>
+      <div class="brand reveal"><span class="mono">05</span><div><b>Hellstar</b><p class="mute" data-i="br.3">Washed graphic hoodies, zips, long sleeves and sweatpants.</p></div></div>
+      <div class="brand reveal"><span class="mono">06</span><div><b>Alo</b><p class="mute" data-i="br.4">Quarter-zips and sweatpants.</p></div></div>
+      <div class="brand reveal"><span class="mono">07</span><div><b>Valley Dreams</b><p class="mute" data-i="br.5">Rhinestone zip hoodies and faded sweatpants.</p></div></div>
     </div>
   </section>
 
@@ -417,6 +420,10 @@ const BR=[
   {id:'supreme',name:'Supreme',items:[
     {n:'Supreme Vertical Logo Hoodie',c:{en:'Black',es:'Negro'},img:['supreme-hoodie-black-front','supreme-hoodie-black-back'],spin:{dir:'spin3d/supreme-hoodie-black-v2',n:36}},
     {n:'Supreme Vertical Logo Hoodie',c:{en:'Heather grey',es:'Gris jaspeado'},img:['supreme-hoodie-grey-front','supreme-hoodie-grey-back'],spin:{dir:'spin3d/supreme-hoodie-grey-v2',n:36}}]},
+  {id:'chrome-hearts',name:'Chrome Hearts',items:[
+    {n:'Chrome Hearts Cross Raglan Long Sleeve',c:{en:'White / black',es:'Blanco / negro'},img:['ch-ls-white-front','ch-ls-white-back'],spin:{dir:'spin3d/ch-ls-white',n:36}},
+    {n:'Chrome Hearts Horseshoe Raglan Long Sleeve',c:{en:'Grey / black',es:'Gris / negro'},img:['ch-ls-grey-front','ch-ls-grey-back'],spin:{dir:'spin3d/ch-ls-grey',n:36}},
+    {n:'Chrome Hearts Horseshoe Sweatpants',c:{en:'Black',es:'Negro'},img:['ch-pants-black-front','ch-pants-black-back'],spin:{dir:'spin3d/ch-pants-black',n:36}}]},
   {id:'essentials',name:'Essentials',items:[
     {n:'Essentials Hoodie',c:{en:'Black',es:'Negro'},img:['ess-hoodie-black-front','ess-hoodie-black-back'],spin:{dir:'spin3d/ess-hoodie-black-v2',n:36}},
     {n:'Essentials Hoodie',c:{en:'Light heather grey',es:'Gris claro'},img:['ess-hoodie-grey-back'],spin:{dir:'spin3d/ess-hoodie-grey-v2',n:36}},
@@ -427,7 +434,11 @@ const BR=[
     {n:'Essentials Shorts',c:{en:'Light oatmeal',es:'Avena claro'},img:['ess-shorts-oat-front','ess-shorts-oat-back'],spin:{dir:'spin3d/ess-shorts-oat',n:36}}]},
   {id:'hellstar',name:'Hellstar',items:[
     {n:'Hellstar Hoodie',c:{en:'Washed grey / pink',es:'Gris deslavado / rosa'},img:['hellstar-hoodie-grey-front','hellstar-hoodie-grey-back'],spin:{dir:'spin3d/hellstar-hoodie-grey',n:36}},
-    {n:'Hellstar Hoodie',c:{en:'Washed black',es:'Negro deslavado'},img:['hellstar-hoodie-black-front','hellstar-hoodie-black-back'],spin:{dir:'spin3d/hellstar-hoodie-black',n:36}}]},
+    {n:'Hellstar Hoodie',c:{en:'Washed black',es:'Negro deslavado'},img:['hellstar-hoodie-black-front','hellstar-hoodie-black-back'],spin:{dir:'spin3d/hellstar-hoodie-black',n:36}},
+    {n:'Hellstar Zip-Up Hoodie',c:{en:'Black',es:'Negro'},img:['hs-zip-black-front','hs-zip-black-back'],spin:{dir:'spin3d/hs-zip-black',n:36}},
+    {n:'Hellstar Long Sleeve',c:{en:'Washed black',es:'Negro deslavado'},img:['hs-ls-black-front','hs-ls-black-back'],spin:{dir:'spin3d/hs-ls-black',n:36}},
+    {n:'Hellstar Sweatpants',c:{en:'Washed black',es:'Negro deslavado'},img:['hs-pants-black-front','hs-pants-black-back'],spin:{dir:'spin3d/hs-pants-black',n:36}},
+    {n:'Hellstar Sweatpants',c:{en:'Washed grey',es:'Gris deslavado'},img:['hs-pants-grey-front','hs-pants-grey-back'],spin:{dir:'spin3d/hs-pants-grey',n:36}}]},
   {id:'alo',name:'Alo',items:[
     {n:'Alo Quarter-Zip Pullover',c:{en:'Black',es:'Negro'},img:['alo-qzip-black-front','alo-qzip-black-back'],spin:{dir:'spin3d/alo-qzip-black',n:36}},
     {n:'Alo Quarter-Zip Pullover',c:{en:'Heather grey',es:'Gris jaspeado'},img:['alo-qzip-grey-front','alo-qzip-grey-back'],spin:{dir:'spin3d/alo-qzip-grey',n:36}},
@@ -435,7 +446,8 @@ const BR=[
     {n:'Alo Sweatpants',c:{en:'Heather grey',es:'Gris jaspeado'},img:['alo-pants-grey-front','alo-pants-grey-back'],spin:{dir:'spin3d/alo-pants-grey',n:36}}]},
   {id:'valley-dreams',name:'Valley Dreams',items:[
     {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'Black',es:'Negro'},img:['valley-dreams-zip-black-front','valley-dreams-zip-black-back'],spin:{dir:'spin3d/valley-dreams-zip-black',n:36}},
-    {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'White',es:'Blanco'},img:['valley-dreams-zip-white-front','valley-dreams-zip-white-back'],spin:{dir:'spin3d/valley-dreams-zip-white',n:36}}]}
+    {n:'Valley Dreams Rhinestone Zip Hoodie',c:{en:'White',es:'Blanco'},img:['valley-dreams-zip-white-front','valley-dreams-zip-white-back'],spin:{dir:'spin3d/valley-dreams-zip-white',n:36}},
+    {n:'Valley Dreams Sweatpants',c:{en:'Faded black',es:'Negro deslavado'},img:['vd-pants-black-front','vd-pants-black-back'],spin:{dir:'spin3d/vd-pants-black',n:36}}]}
 ];
 /* Full 360: add spin:{dir:'spin/<name>',n:36} to a product, with frames spin/<name>/01.jpg ... 36.jpg (turning left to right). */
 const PRICE=40,SIZES=['S','M','L','XL'];
@@ -452,7 +464,7 @@ function renderGrid(){
         <div class="card">
           ${p.spin?`
           <div class="spin s360" data-href="#p/${p.img[0]}" data-n="${p.spin.n}" data-dir="${p.spin.dir}" role="img" aria-label="${p.n}, ${p.c[LANG]}, 360 view">
-            <img class="frame" src="${p.spin.dir}/01.jpg" alt="" draggable="false">
+            <img class="frame" src="${p.spin.dir}/01.jpg" alt="" draggable="false" onerror="this.onerror=null;this.src='img/${p.img[0]}.jpg'">
             <span class="side mono">360°</span>
             <span class="hint mono">⟲ ${t.spin}</span>
             <span class="track"><i></i></span>
@@ -476,7 +488,7 @@ function frames(dir,n){ // decode every frame once per product, shared across re
   if(FRAMES[dir])return FRAMES[dir];
   const list=[];let ready=0;
   for(let k=0;k<n;k++){const im=new Image();im.decoding='async';im.src=`${dir}/${String(k+1).padStart(2,'0')}.jpg`;
-    const done=()=>{im._ok=true;ready++};(im.decode?im.decode().then(done,done):im.onload=done);list.push(im)}
+    const done=()=>{im._ok=true;ready++},fail=()=>{im._bad=true;ready++};if(im.decode)im.decode().then(done,fail);else{im.onload=done;im.onerror=fail}list.push(im)}
   return FRAMES[dir]={list,get ready(){return ready}};
 }
 function init360(el){
@@ -501,7 +513,7 @@ function init360(el){
     draw();raf=requestAnimationFrame(loop);
   }
   const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-  const load=()=>{if(F)return;F=frames(dir,n);size();const wait=()=>{if(get(0)._ok){draw(true)}else setTimeout(wait,50)};wait()};
+  const load=()=>{if(F)return;F=frames(dir,n);size();const wait=()=>{const f=get(0);if(f._ok)draw(true);else if(!f._bad)setTimeout(wait,50)};wait()};
   const perPx=()=>n/(el.clientWidth*1.1);               // one drag across the card ≈ one full turn
   el.addEventListener('pointerdown',e=>{load();auto=0;drag=true;x0=lastX=e.clientX;lastT=performance.now();p0=target=pos;vel=0;id=e.pointerId;started=false;kick()});
   el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==id)return;const dx=e.clientX-x0;
@@ -564,11 +576,11 @@ document.getElementById('shop').addEventListener('click',e=>{const b=e.target.cl
 const ES={
  "nav.shop":"Tienda","nav.brands":"Marcas","nav.contact":"Contacto","bag.t":"Bolsa","bag.view":"Ver bolsa","bag.h":"Tu bolsa","bag.total":"Total","bag.co":"Pagar","bag.note":"Demo: el pago se conecta al lanzar.","ct.price":"Precio","ct.pricev":"$40 cada pieza","ct.drop":"Drops","ct.dropv":"Piezas nuevas cada semana",
  "hero.tl":"Streetwear en Dallas–Fort Worth","hero.tr":"Drop nuevo cada semana · Todo a $40",
- "hero.p":"Sp5der, Supreme, Essentials, Hellstar, Alo y Valley Dreams. Cada pieza a $40, aquí en DFW.",
+ "hero.p":"Sp5der, Supreme, Chrome Hearts, Essentials, Hellstar, Alo y Valley Dreams. Cada pieza a $40, aquí en DFW.",
  "hero.s1":"cada pieza","hero.s2":"piezas disponibles","cta.shop":"Comprar",
  "drops.k":"El drop de esta semana","drops.h":"Disponible<br>ahora","drops.p":"Ordenado por marca. Cada pieza a $40. Arrastra una foto para girarla.",
  "br.k":"Lo que vendo","br.h":"Las marcas","br.p":"Las piezas que todos quieren, todas al mismo precio.",
- "br.1":"Sudaderas y pants de telaraña.","br.2":"Sudaderas, pants y shorts.","br.3":"Sudaderas gráficas deslavadas.","br.4":"Medio cierre y pants.","br.5":"Sudaderas con cierre y pedrería, negras y blancas.","br.6":"Sudaderas con logo vertical.",
+ "br.1":"Sudaderas y pants de telaraña.","br.2":"Sudaderas, pants y shorts.","br.3":"Sudaderas, cierres, manga larga y pants deslavados.","br.4":"Medio cierre y pants.","br.5":"Sudaderas con cierre y pedrería y pants deslavados.","br.6":"Sudaderas con logo vertical.","br.7":"Manga larga y pants con cruces.",
  "rv.k":"Lo que dicen","rv.h":"Reseñas","rv.p":"Reseñas de ejemplo. Cambiar por reseñas reales antes de publicar.",
  "rv.1":"“Me llegó mi sudadera Sp5der al día siguiente. Más barata que en cualquier página.”","rv.2":"“Súper fácil pedir. Ya compré dos veces.”","rv.3":"“Conseguí el medio cierre Alo en mi talla cuando estaba agotado en todos lados.”",
  "fq.k":"Preguntas","fq.1q":"¿Cuánto cuesta todo?","fq.1a":"Cada pieza cuesta $40.",
@@ -576,7 +588,7 @@ const ES={
  "fq.3q":"¿Cómo pago?","fq.3a":"Tarjeta, Apple Pay o Cash App al pagar. (Ayden debe confirmar.)",
  "fq.4q":"¿Qué tallas tienen?","fq.4a":"Elige tu talla en cada pieza antes de agregarla a tu bolsa.",
  "fq.5q":"¿Puedo devolver algo?","fq.5a":"Política de devoluciones por agregar. (Ayden debe confirmar.)",
- "ct.k":"¿Preguntas sobre un pedido?","ct.area":"Zona","ct.areav":"Dallas–Fort Worth",
+ "ct.k":"¿Preguntas sobre un pedido?","ct.text":"Texto","ct.area":"Zona","ct.areav":"Dallas–Fort Worth",
  "ft.note":"Revendedor independiente. Sin afiliación con las marcas mencionadas."
 };
 const EN={};document.querySelectorAll('[data-i]').forEach(el=>EN[el.dataset.i]=el.innerHTML);
@@ -605,7 +617,7 @@ function renderPDP(){
     <div class="pdp-main">
       <div class="pdp-view">
         <div class="spin s360" data-n="${it.spin.n}" data-dir="${it.spin.dir}" role="img" aria-label="${it.n}, ${it.c[LANG]}, 360 view">
-          <img class="frame" src="${it.spin.dir}/01.jpg" alt="" draggable="false"><span class="side mono">360°</span>
+          <img class="frame" src="${it.spin.dir}/01.jpg" alt="" draggable="false" onerror="this.onerror=null;this.src='img/${it.img[0]}.jpg'"><span class="side mono">360°</span>
           <span class="hint mono">⟲ ${t.spin}</span><span class="track"><i></i></span></div>
       </div>
       <div class="pdp-info">
